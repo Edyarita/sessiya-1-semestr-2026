@@ -1,8 +1,9 @@
 from pypdf import PdfReader
+from PIL import Image
 import os
 
-pdf_path = "angemlectures.pdf"
-out_dir = "angem/images"
+pdf_path = "matanlectures.pdf"
+out_dir = "matan/images"
 os.makedirs(out_dir, exist_ok=True)
 
 reader = PdfReader(pdf_path)
@@ -25,3 +26,10 @@ for page in reader.pages:
         counter += 1
 
 print(f"Готово! Извлечено и упорядочено разворотов: {counter - 1}")
+# Сборка всех разрезанных картинок в единый PDF в папке сессия
+all_imgs = sorted([os.path.join(out_dir, f) for f in os.listdir(out_dir) if f.lower().endswith((".jpg", ".jpeg", ".png"))])
+
+if all_imgs:
+    pil_images = [Image.open(p).convert("RGB") for p in all_imgs]
+    pil_images[0].save("razrez.pdf", save_all=True, append_images=pil_images[1:])
+    print(f"Единый PDF сохранён: razrez.pdf (страниц: {len(all_imgs)})")

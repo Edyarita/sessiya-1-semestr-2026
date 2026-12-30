@@ -3,177 +3,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Структура подготовки к сессии — 1 семестр, 2026 год</title>
+<title>Структура подготовки к сессии — 1 семестр (2026–2027)</title>
 <style>
   :root {
-    --bg: #f1f5f9;
+    --bg: #f4f6f9;
     --card: #ffffff;
-    --text: #0f172a;
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --text: #1e293b;
     --muted: #64748b;
     --border: #e2e8f0;
-    --alg: #1e3a8a;
-    --alg-light: #eff6ff;
-    --geom: #0f766e;
-    --geom-light: #f0fdfa;
-    --accent: #d97706;
     --success: #16a34a;
+    --success-bg: #dcfce7;
   }
-  * { box-sizing: border-box; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
+    padding: 28px 20px;
   }
-  header {
-    background: linear-gradient(135deg, #0f172a, #1e293b);
-    color: #fff;
-    padding: 32px 24px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
-  }
-  .header-inner {
-    max-width: 1160px;
-    margin: 0 auto;
-  }
-  header h1 {
-    margin: 0 0 8px;
-    font-size: 26px;
-    letter-spacing: -0.3px;
-  }
-  header p {
-    margin: 0;
-    color: #cbd5e1;
-    font-size: 15px;
-  }
+
   .container {
-    max-width: 1160px;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 24px 20px 48px;
   }
 
-  /* Общая статистика сессии */
-  .overview-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 14px;
-    margin-bottom: 26px;
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 28px 32px;
+    border-radius: 18px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
   }
-  .ov-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px 18px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-  }
-  .ov-card .lbl {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--muted);
-    font-weight: 600;
-  }
-  .ov-card .num {
-    font-size: 24px;
-    font-weight: 800;
-    margin: 6px 0 4px;
-    color: var(--text);
-  }
-  .ov-card .sub {
-    font-size: 12px;
-    color: var(--muted);
-  }
+  .hero h1 { font-size: 26px; margin-bottom: 8px; }
+  .hero p { font-size: 14.5px; opacity: 0.9; }
 
-  /* Карточки предметов */
-  .subjects-grid {
+  .summary-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
     margin-bottom: 28px;
   }
+  @media (max-width: 900px) {
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .summary-grid { grid-template-columns: 1fr; }
+  }
+
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .stat-label { font-size: 12.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+  .stat-num { font-size: 26px; font-weight: 800; color: var(--primary); margin: 4px 0; }
+  .stat-sub { font-size: 12.5px; color: var(--muted); }
+
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 850px) {
+    .subjects-grid { grid-template-columns: 1fr; }
+  }
+
   .subj-card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
     display: flex;
     flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    transition: transform 0.15s, box-shadow 0.15s;
   }
-  .subj-banner {
-    padding: 20px 22px;
+  .subj-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  }
+
+  .subj-top {
+    padding: 18px 22px;
     color: #fff;
   }
-  .subj-banner.alg { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
-  .subj-banner.geom { background: linear-gradient(135deg, #115e59, #0d9488); }
-  .subj-banner h2 { margin: 0 0 6px; font-size: 20px; }
-  .subj-banner p { margin: 0; font-size: 13px; opacity: 0.9; }
+  .bg-vyshal { background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%); }
+  .bg-angem  { background: linear-gradient(135deg, #4338ca 0%, #3730a3 100%); }
+  .bg-dmta   { background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); }
+  .bg-matan  { background: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%); }
+
+  .subj-top h2 { font-size: 19px; margin-bottom: 4px; }
+  .subj-top p { font-size: 13px; opacity: 0.92; }
 
   .subj-body {
-    padding: 20px 22px;
+    padding: 18px 22px;
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
-  .metrics-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+
+  .info-list {
     margin-bottom: 16px;
   }
-  .metric-item {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-  }
-  .metric-item span { display: block; font-size: 11px; color: var(--muted); }
-  .metric-item strong { font-size: 15px; color: var(--text); }
-
-  .date-row {
+  .info-row {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 13.5px;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-val { font-weight: 600; text-align: right; }
+
+  .exam-timer-box {
     background: #f8fafc;
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 10px 14px;
-    margin-bottom: 14px;
-    flex-wrap: wrap;
+    padding: 12px 14px;
+    margin-bottom: 16px;
   }
-  .date-row label { font-size: 13px; font-weight: 600; }
-  .date-row input[type="date"] {
-    padding: 5px 10px;
-    border: 1px solid #cbd5e1;
+  .timer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .timer-row label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .timer-row input[type="date"] {
+    padding: 4px 8px;
+    border: 1px solid var(--border);
     border-radius: 6px;
     font-size: 13px;
     font-family: inherit;
   }
-  .countdown-pill {
-    font-size: 12px;
+  .countdown-badge {
+    font-size: 12.5px;
     font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: #fef3c7;
-    color: #92400e;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--primary-light);
+    color: var(--primary);
   }
 
-  .prog-section { margin-bottom: 18px; }
-  .prog-top {
+  .prog-header {
     display: flex;
     justify-content: space-between;
-    font-size: 13px;
-    margin-bottom: 6px;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 5px;
   }
-  .prog-bar-bg {
+  .prog-bar {
+    width: 100%;
+    height: 8px;
     background: #e2e8f0;
-    height: 10px;
-    border-radius: 999px;
+    border-radius: 99px;
     overflow: hidden;
   }
-  .prog-bar-fill {
+  .prog-fill {
     height: 100%;
     background: var(--success);
     width: 0%;
@@ -183,296 +180,327 @@
   .open-btn {
     display: block;
     text-align: center;
+    padding: 11px 16px;
+    border-radius: 10px;
     text-decoration: none;
     color: #fff;
-    font-weight: 700;
-    font-size: 15px;
-    padding: 12px 18px;
-    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
     transition: opacity 0.15s;
   }
   .open-btn:hover { opacity: 0.92; }
-  .open-btn.alg { background: #1e3a8a; }
-  .open-btn.geom { background: #0f766e; }
 
-  /* Сводная таблица */
-  .table-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px 22px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-  }
-  .table-card h3 { margin: 0 0 14px; font-size: 17px; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
+  .footer-note {
+    text-align: center;
     font-size: 13px;
-  }
-  th, td {
-    border: 1px solid var(--border);
-    padding: 10px 12px;
-    text-align: left;
-  }
-  th { background: #f8fafc; font-weight: 600; }
-  tfoot td { background: #f1f5f9; font-weight: 700; }
-
-  @media (max-width: 600px) {
-    .subjects-grid { grid-template-columns: 1fr; }
-    .metrics-list { grid-template-columns: 1fr; }
+    color: var(--muted);
+    padding-top: 8px;
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <h1>Структура подготовки к сессии — 1 семестр, 2026 год</h1>
-    <p>Единый навигатор по рукописным конспектам, экзаменационным билетам и реальному объему страниц (А5 → А4)</p>
-  </div>
-</header>
-
 <div class="container">
-  <!-- Общая сводка -->
-  <div class="overview-grid">
-    <div class="ov-card">
-      <div class="lbl">Предметов в базе</div>
-      <div class="num">2 предмета</div>
-      <div class="sub">Высшая алгебра + Аналитическая геометрия</div>
+  <div class="hero">
+    <h1>Структура подготовки к сессии — 1 семестр (2026–2027)</h1>
+    <p>Единый навигатор по рукописным конспектам лекций, объёму материала в формате А4, экзаменационным билетам и срокам подготовки</p>
+  </div>
+
+  <div class="summary-grid">
+    <div class="stat-box">
+      <div class="stat-label">Всего экзаменов</div>
+      <div class="stat-num">4</div>
+      <div class="stat-sub">Вышал, Ангем, ДМТА, Матан</div>
     </div>
-    <div class="ov-card">
-      <div class="lbl">Всего экзаменационных билетов</div>
-      <div class="num">127 вопросов</div>
-      <div class="sub">65 по алгебре + 62 по ангему (100% охват)</div>
+    <div class="stat-box">
+      <div class="stat-label">Экзаменационный объём</div>
+      <div class="stat-num">476 стр. А4</div>
+      <div class="stat-sub">Полный семестр: 581 стр. А4</div>
     </div>
-    <div class="ov-card">
-      <div class="lbl">Физический объем тетрадей</div>
-      <div class="num">304 страницы</div>
-      <div class="sub">152 оцифрованных разворота</div>
+    <div class="stat-box">
+      <div class="stat-label">Оцифровано разворотов</div>
+      <div class="stat-num">360 кадров</div>
+      <div class="stat-sub">90 + 62 + 68 + 140 снимков</div>
     </div>
-    <div class="ov-card">
-      <div class="lbl">Общий эквивалент А4</div>
-      <div class="num">249 страниц А4</div>
-      <div class="sub">Пересчет: 2 стр. А5 = 1 стр. А4</div>
+    <div class="stat-box">
+      <div class="stat-label">Общий прогресс</div>
+      <div class="stat-num" id="total-pct">0%</div>
+      <div class="stat-sub" id="total-pages-done">Изучено 0.0 / 476.0 стр. А4</div>
     </div>
   </div>
 
-  <!-- Карточки предметов -->
   <div class="subjects-grid">
-    <!-- Высшая алгебра -->
+    <!-- 1. Высшая алгебра -->
     <div class="subj-card">
-      <div class="subj-banner alg">
-        <h2>1. Высшая алгебра (1 семестр)</h2>
+      <div class="subj-top bg-vyshal">
+        <h2>1. Высшая алгебра</h2>
         <p>Рукописные конспекты лекций (по курсу В. Г. Бардакова / Ю. И. Мерзлякова) • Лекции 1–25</p>
       </div>
       <div class="subj-body">
         <div>
-          <div class="metrics-list">
-            <div class="metric-item">
-              <span>Экзаменационные вопросы</span>
-              <strong>Билеты 1–65 (65 шт.)</strong>
+          <div class="info-list">
+            <div class="info-row">
+              <span>Охват программы:</span>
+              <span class="info-val">§§ 1–17 • Билеты 1–65 (100%)</span>
             </div>
-            <div class="metric-item">
-              <span>Реальный объем (экв. А4)</span>
-              <strong>149 страниц А4</strong>
+            <div class="info-row">
+              <span>Разворотов в конспекте:</span>
+              <span class="info-val">90 кадров (62 стр. А5 + 118 стр. А4)</span>
             </div>
-            <div class="metric-item">
-              <span>Тетрадь А5 (Лек. 1–7)</span>
-              <strong>62 стр. А5 (31 разворот)</strong>
-            </div>
-            <div class="metric-item">
-              <span>Тетрадь А4 (Лек. 8–25)</span>
-              <strong>118 стр. А4 (59 разворотов)</strong>
+            <div class="info-row">
+              <span>Объём в эквиваленте А4:</span>
+              <span class="info-val">149.0 стр. А4</span>
             </div>
           </div>
 
-          <div class="date-row">
-            <label for="dateAlg">Дата экзамена:</label>
-            <input type="date" id="dateAlg" value="2027-01-15">
-            <span class="countdown-pill" id="cdAlg">Расчет дней...</span>
-          </div>
-
-          <div class="prog-section">
-            <div class="prog-top">
-              <span>Изучено лекций по алгебре:</span>
-              <strong id="algProgText">0 / 25 лекций (0%)</strong>
+          <div class="exam-timer-box">
+            <div class="timer-row">
+              <label for="date-vyshal">Дата экзамена:</label>
+              <input type="date" id="date-vyshal" onchange="saveDate('vyshal', this.value)">
+              <span class="countdown-badge" id="cd-vyshal">Укажите дату</span>
             </div>
-            <div class="prog-bar-bg"><div class="prog-bar-fill" id="algProgBar"></div></div>
+            <div class="prog-header">
+              <span id="prog-text-vyshal">Пройдено: 0 / 25 лекций</span>
+              <span id="prog-pct-vyshal">0%</span>
+            </div>
+            <div class="prog-bar"><div class="prog-fill" id="prog-bar-vyshal"></div></div>
           </div>
         </div>
 
-        <a href="vyshal/index.html" class="open-btn alg">Открыть конспект по высшей алгебре →</a>
+        <a href="vyshal/index.html" class="open-btn bg-vyshal">Открыть конспект по вышке →</a>
       </div>
     </div>
 
-    <!-- Аналитическая геометрия -->
+    <!-- 2. Аналитическая геометрия -->
     <div class="subj-card">
-      <div class="subj-banner geom">
-        <h2>2. Аналитическая геометрия (1 семестр)</h2>
+      <div class="subj-top bg-angem">
+        <h2>2. Аналитическая геометрия</h2>
         <p>Рукописные конспекты лекций Я. А. Копылова (по курсу К. В. Сторожука) • Лекции 1–15</p>
       </div>
       <div class="subj-body">
         <div>
-          <div class="metrics-list">
-            <div class="metric-item">
-              <span>Экзаменационные вопросы</span>
-              <strong>Билеты 1–62 (62 шт.)</strong>
+          <div class="info-list">
+            <div class="info-row">
+              <span>Охват программы:</span>
+              <span class="info-val">Леммы 1–24, Теоремы 1–19 • Билеты 1–62</span>
             </div>
-            <div class="metric-item">
-              <span>Реальный объем (экв. А4)</span>
-              <strong>100 страниц А4</strong>
+            <div class="info-row">
+              <span>Разворотов в конспекте:</span>
+              <span class="info-val">62 кадра (48 стр. А5 + 76 стр. А4)</span>
             </div>
-            <div class="metric-item">
-              <span>Тетрадь А5 (Лек. 1–5)</span>
-              <strong>48 стр. А5 (24 разворота)</strong>
-            </div>
-            <div class="metric-item">
-              <span>Тетрадь А4 (Лек. 5–15)</span>
-              <strong>76 стр. А4 (38 разворотов)</strong>
+            <div class="info-row">
+              <span>Объём в эквиваленте А4:</span>
+              <span class="info-val">100.0 стр. А4</span>
             </div>
           </div>
 
-          <div class="date-row">
-            <label for="dateGeom">Дата экзамена:</label>
-            <input type="date" id="dateGeom" value="2027-01-22">
-            <span class="countdown-pill" id="cdGeom">Расчет дней...</span>
-          </div>
-
-          <div class="prog-section">
-            <div class="prog-top">
-              <span>Изучено лекций по ангему:</span>
-              <strong id="geomProgText">0 / 15 лекций (0%)</strong>
+          <div class="exam-timer-box">
+            <div class="timer-row">
+              <label for="date-angem">Дата экзамена:</label>
+              <input type="date" id="date-angem" onchange="saveDate('angem', this.value)">
+              <span class="countdown-badge" id="cd-angem">Укажите дату</span>
             </div>
-            <div class="prog-bar-bg"><div class="prog-bar-fill" id="geomProgBar"></div></div>
+            <div class="prog-header">
+              <span id="prog-text-angem">Пройдено: 0 / 15 лекций</span>
+              <span id="prog-pct-angem">0%</span>
+            </div>
+            <div class="prog-bar"><div class="prog-fill" id="prog-bar-angem"></div></div>
           </div>
         </div>
 
-        <a href="angem/index.html" class="open-btn geom">Открыть конспект по аналитической геометрии →</a>
+        <a href="angem/index.html" class="open-btn bg-angem">Открыть конспект по ангему →</a>
+      </div>
+    </div>
+
+    <!-- 3. ДМТА -->
+    <div class="subj-card">
+      <div class="subj-top bg-dmta">
+        <h2>3. Дискретная математика и теория алгоритмов</h2>
+        <p>Рукописные конспекты лекций Н. Т. Когабаева • Лекции 1–15</p>
+      </div>
+      <div class="subj-body">
+        <div>
+          <div class="info-list">
+            <div class="info-row">
+              <span>Охват программы:</span>
+              <span class="info-val">§§ 8–21, § 24 • Этап I (1–22), Этап II (1–29)</span>
+            </div>
+            <div class="info-row">
+              <span>Разворотов в конспекте:</span>
+              <span class="info-val">68 кадров (66 стр. А5 + 70 стр. А4)</span>
+            </div>
+            <div class="info-row">
+              <span>Объём в эквиваленте А4:</span>
+              <span class="info-val">103.0 стр. А4</span>
+            </div>
+          </div>
+
+          <div class="exam-timer-box">
+            <div class="timer-row">
+              <label for="date-dmta">Дата экзамена:</label>
+              <input type="date" id="date-dmta" onchange="saveDate('dmta', this.value)">
+              <span class="countdown-badge" id="cd-dmta">Укажите дату</span>
+            </div>
+            <div class="prog-header">
+              <span id="prog-text-dmta">Пройдено: 0 / 15 лекций</span>
+              <span id="prog-pct-dmta">0%</span>
+            </div>
+            <div class="prog-bar"><div class="prog-fill" id="prog-bar-dmta"></div></div>
+          </div>
+        </div>
+
+        <a href="dmta/index.html" class="open-btn bg-dmta">Открыть конспект по ДМТА →</a>
+      </div>
+    </div>
+
+    <!-- 4. Математический анализ -->
+    <div class="subj-card">
+      <div class="subj-top bg-matan">
+        <h2>4. Математический анализ</h2>
+        <p>Рукописные конспекты лекций (по курсу С. К. Водопьянова / В. А. Зорича) • Весь семестр</p>
+      </div>
+      <div class="subj-body">
+        <div>
+          <div class="info-list">
+            <div class="info-row">
+              <span>Охват программы:</span>
+              <span class="info-val">Главы IV–VI • Билеты 1–37 (кадры 079–140)</span>
+            </div>
+            <div class="info-row">
+              <span>Разворотов в конспекте:</span>
+              <span class="info-val">140 кадров (102 стр. А5 + 178 стр. А4)</span>
+            </div>
+            <div class="info-row">
+              <span>Объём экзамена / семестра:</span>
+              <span class="info-val">124.0 стр. А4 (весь семестр: 229.0 стр.)</span>
+            </div>
+          </div>
+
+          <div class="exam-timer-box">
+            <div class="timer-row">
+              <label for="date-matan">Дата экзамена:</label>
+              <input type="date" id="date-matan" onchange="saveDate('matan', this.value)">
+              <span class="countdown-badge" id="cd-matan">Укажите дату</span>
+            </div>
+            <div class="prog-header">
+              <span id="prog-text-matan">Пройдено: 0 / 4 экзам. блоков</span>
+              <span id="prog-pct-matan">0%</span>
+            </div>
+            <div class="prog-bar"><div class="prog-fill" id="prog-bar-matan"></div></div>
+          </div>
+        </div>
+
+        <a href="matan/index.html" class="open-btn bg-matan">Открыть конспект по матану →</a>
       </div>
     </div>
   </div>
 
-  <!-- Сводная таблица сравнения -->
-  <div class="table-card">
-    <h3>Сводка объема рукописных конспектов по предметам</h3>
-    <div style="overflow-x:auto;">
-      <table>
-        <thead>
-          <tr>
-            <th>Предмет</th>
-            <th>Лекций</th>
-            <th>Билетов</th>
-            <th>Кадров (разворотов)</th>
-            <th>Стр. формата А5</th>
-            <th>Стр. формата А4</th>
-            <th>Итого в экв. А4</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Высшая алгебра</strong> (<code>vyshal/</code>)</td>
-            <td>25</td>
-            <td>1–65 (65)</td>
-            <td>90</td>
-            <td>62 стр. (≈ 31 А4)</td>
-            <td>118 стр.</td>
-            <td><strong>149 стр. А4</strong></td>
-          </tr>
-          <tr>
-            <td><strong>Аналитическая геометрия</strong> (<code>angem/</code>)</td>
-            <td>15</td>
-            <td>1–62 (62)</td>
-            <td>62</td>
-            <td>48 стр. (≈ 24 А4)</td>
-            <td>76 стр.</td>
-            <td><strong>100 стр. А4</strong></td>
-          </tr>
-        </tbody>
-        <tfoot>
-          <tr>
-            <td>Всего за 1-й семестр</td>
-            <td>40</td>
-            <td>127</td>
-            <td>152</td>
-            <td>110 стр. (≈ 55 А4)</td>
-            <td>194 стр.</td>
-            <td>249 стр. А4</td>
-          </tr>
-        </tfoot>
-      </table>
-    </div>
+  <div class="footer-note">
+    Прогресс галочек «Пройдено» и даты экзаменов автоматически сохраняются в памяти вашего браузера.
   </div>
 </div>
 
 <script>
-// Загрузка сохраненных дат экзаменов
-const DATES_KEY = "session_exam_dates_2026_v1";
-const savedDates = JSON.parse(localStorage.getItem(DATES_KEY) || "{}");
-if (savedDates.alg) document.getElementById("dateAlg").value = savedDates.alg;
-if (savedDates.geom) document.getElementById("dateGeom").value = savedDates.geom;
-
-function calcDaysLeft(dateStr, pillId, pagesA4) {
-  const pill = document.getElementById(pillId);
-  if (!dateStr) {
-    pill.textContent = "Укажите дату";
-    return;
+const SUBJECTS = {
+  vyshal: {
+    storageKey: "vyshal_completed",
+    totalItems: 25,
+    totalPages: 149.0,
+    label: "лекций"
+  },
+  angem: {
+    storageKey: "angem_completed",
+    totalItems: 15,
+    totalPages: 100.0,
+    label: "лекций"
+  },
+  dmta: {
+    storageKey: "dmta_completed",
+    totalItems: 15,
+    totalPages: 103.0,
+    label: "лекций"
+  },
+  matan: {
+    storageKey: "matan_completed",
+    totalItems: 4,
+    totalPages: 124.0,
+    examIds: [6, 7, 8, 9],
+    label: "экзам. блоков"
   }
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const target = new Date(dateStr);
-  target.setHours(0, 0, 0, 0);
-  const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+};
 
-  if (diffDays > 0) {
-    const perDay = (pagesA4 / diffDays).toFixed(1);
-    pill.textContent = `Осталось ${diffDays} дн. (≈ ${perDay} стр. А4/день)`;
-    pill.style.background = "#fef3c7";
-    pill.style.color = "#92400e";
-  } else if (diffDays === 0) {
-    pill.textContent = "Экзамен сегодня!";
-    pill.style.background = "#fee2e2";
-    pill.style.color = "#991b1b";
-  } else {
-    pill.textContent = "Экзамен прошел";
-    pill.style.background = "#dcfce7";
-    pill.style.color = "#166534";
+function saveDate(subj, val) {
+  localStorage.setItem("exam_date_" + subj, val);
+  updateCountdown(subj);
+}
+
+function updateCountdown(subj) {
+  const saved = localStorage.getItem("exam_date_" + subj);
+  const input = document.getElementById("date-" + subj);
+  const badge = document.getElementById("cd-" + subj);
+  if (saved) {
+    input.value = saved;
+    const target = new Date(saved + "T00:00:00");
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+    const pages = SUBJECTS[subj].totalPages;
+    if (diffDays > 0) {
+      const perDay = (pages / diffDays).toFixed(1);
+      badge.textContent = `Осталось ${diffDays} дн. (~${perDay} стр./день)`;
+      badge.style.background = "#eff6ff";
+      badge.style.color = "#1e3a8a";
+    } else if (diffDays === 0) {
+      badge.textContent = "Экзамен сегодня!";
+      badge.style.background = "#fef3c7";
+      badge.style.color = "#92400e";
+    } else {
+      badge.textContent = "Экзамен прошёл";
+      badge.style.background = "#dcfce7";
+      badge.style.color = "#166534";
+    }
   }
 }
 
-function updateAllDates() {
-  const algVal = document.getElementById("dateAlg").value;
-  const geomVal = document.getElementById("dateGeom").value;
-  localStorage.setItem(DATES_KEY, JSON.stringify({ alg: algVal, geom: geomVal }));
-  calcDaysLeft(algVal, "cdAlg", 149);
-  calcDaysLeft(geomVal, "cdGeom", 100);
+function updateAllProgress() {
+  let globalDonePages = 0;
+  let globalTotalPages = 0;
+
+  Object.keys(SUBJECTS).forEach(key => {
+    const cfg = SUBJECTS[key];
+    globalTotalPages += cfg.totalPages;
+
+    let raw = [];
+    try {
+      raw = JSON.parse(localStorage.getItem(cfg.storageKey) || "[]");
+    } catch (e) { raw = []; }
+
+    let doneCount = 0;
+    if (key === "matan") {
+      doneCount = raw.filter(id => cfg.examIds.includes(id)).length;
+    } else {
+      doneCount = Math.min(raw.length, cfg.totalItems);
+    }
+
+    const pct = Math.round((doneCount / cfg.totalItems) * 100);
+    const donePages = (cfg.totalPages * doneCount) / cfg.totalItems;
+    globalDonePages += donePages;
+
+    document.getElementById(`prog-text-${key}`).textContent =
+      `Пройдено: ${doneCount} / ${cfg.totalItems} ${cfg.label}`;
+    document.getElementById(`prog-pct-${key}`).textContent = `${pct}%`;
+    document.getElementById(`prog-bar-${key}`).style.width = `${pct}%`;
+
+    updateCountdown(key);
+  });
+
+  const totalPct = Math.round((globalDonePages / globalTotalPages) * 100);
+  document.getElementById("total-pct").textContent = `${totalPct}%`;
+  document.getElementById("total-pages-done").textContent =
+    `Изучено ${globalDonePages.toFixed(1)} / ${globalTotalPages.toFixed(1)} стр. А4`;
 }
 
-document.getElementById("dateAlg").addEventListener("change", updateAllDates);
-document.getElementById("dateGeom").addEventListener("change", updateAllDates);
-updateAllDates();
-
-// Подтягиваем прогресс из localStorage обоих разделов
-function loadProgress() {
-  const algDone = JSON.parse(localStorage.getItem("algebra_done_lectures_v1") || "{}");
-  let algCount = 0;
-  for (let i = 1; i <= 25; i++) {
-    if (algDone[i]) algCount++;
-  }
-  const algPct = Math.round((algCount / 25) * 100);
-  document.getElementById("algProgText").textContent = `${algCount} / 25 лекций (${algPct}%)`;
-  document.getElementById("algProgBar").style.width = `${algPct}%`;
-
-  const geomDone = JSON.parse(localStorage.getItem("angem_done_lectures_v1") || "{}");
-  let geomCount = 0;
-  for (let i = 1; i <= 15; i++) {
-    if (geomDone[i]) geomCount++;
-  }
-  const geomPct = Math.round((geomCount / 15) * 100);
-  document.getElementById("geomProgText").textContent = `${geomCount} / 15 лекций (${geomPct}%)`;
-  document.getElementById("geomProgBar").style.width = `${geomPct}%`;
-}
-
-loadProgress();
+updateAllProgress();
 </script>
 </body>
 </html>
