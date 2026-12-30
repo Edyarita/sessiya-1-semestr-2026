@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Аналитическая геометрия — Конспект (Лекции 1–15, Билеты 1–62)</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --primary: #0f766e;
+    --primary-light: #ccfbf1;
+    --accent: #d97706;
+    --accent-bg: #fef3c7;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --a5-badge: #0284c7;
+    --a5-bg: #e0f2fe;
+    --a4-badge: #4f46e5;
+    --a4-bg: #e0e7ff;
+    --success: #16a34a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, #115e59, #0f766e);
+    color: #fff;
+    padding: 20px 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  header h1 { margin: 0 0 4px; font-size: 22px; }
+  header p { margin: 0; opacity: 0.9; font-size: 14px; }
+  .back-link {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .back-link:hover { background: rgba(255,255,255,0.28); }
+  .container {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  aside {
+    width: 300px;
+    flex-shrink: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+  }
+  aside h3 { margin: 0 0 10px; font-size: 15px; color: var(--primary); }
+  .nav-list { list-style: none; padding: 0; margin: 0; }
+  .nav-list li { margin-bottom: 5px; }
+  .nav-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    transition: background 0.15s;
+  }
+  .nav-list a:hover { background: var(--primary-light); color: var(--primary); }
+  .nav-list a.done-nav { color: var(--success); font-weight: 500; }
+  .nav-meta { font-size: 11px; color: var(--muted); white-space: nowrap; margin-left: 6px; }
+  main { flex: 1; min-width: 0; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .stat-card .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .stat-card .val { font-size: 20px; font-weight: 700; color: var(--primary); margin-top: 4px; }
+  .stat-card .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .planner-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  .planner-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .planner-header h2 { margin: 0; font-size: 17px; color: var(--primary); }
+  .planner-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .planner-controls input {
+    width: 75px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .progress-wrap {
+    background: #e2e8f0;
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+    margin: 10px 0;
+  }
+  .progress-bar {
+    background: var(--success);
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s;
+  }
+  .day-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .day-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .day-card strong { color: var(--primary); display: block; margin-bottom: 4px; }
+
+  .controls {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .controls input[type="text"], .controls select {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+  }
+  .controls input[type="text"] { flex: 1; min-width: 220px; }
+  .btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover { background: #115e59; }
+
+  details.summary-table-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+  details.summary-table-box summary {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--primary);
+    cursor: pointer;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  th { background: #f8fafc; font-weight: 600; }
+
+  .lecture-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .lecture-card.completed { border-color: #86efac; }
+  .lecture-header {
+    padding: 14px 18px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    cursor: pointer;
+  }
+  .lecture-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .lecture-title { font-size: 16px; font-weight: 700; color: var(--text); }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .badge-a5 { background: var(--a5-bg); color: var(--a5-badge); }
+  .badge-a4 { background: var(--a4-bg); color: var(--a4-badge); }
+  .badge-vol { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+  .tickets-row { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .ticket-pill {
+    background: var(--accent-bg);
+    color: #92400e;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .lecture-topics { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .lecture-actions { display: flex; align-items: center; gap: 10px; }
+  .done-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .lecture-body {
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 16px;
+  }
+  .lecture-card.collapsed .lecture-body { display: none; }
+  .spread-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+  }
+  .spread-top {
+    padding: 8px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .spread-img-wrap {
+    position: relative;
+    background: #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 240px;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+  .spread-img-wrap img {
+    max-width: 100%;
+    max-height: 460px;
+    display: block;
+    transition: transform 0.2s;
+  }
+  .spread-caption {
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--text);
+    border-top: 1px solid var(--border);
+    background: #fff;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.94);
+    z-index: 9999;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px;
+  }
+  .lightbox.open { display: flex; }
+  .lb-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    font-size: 14px;
+    gap: 12px;
+  }
+  .lb-img-area {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+    margin: 10px 0;
+  }
+  .lb-img-area img {
+    max-width: 96vw;
+    max-height: 82vh;
+    object-fit: contain;
+    transition: transform 0.2s;
+  }
+  .lb-btn {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .lb-btn:hover { background: rgba(255,255,255,0.28); }
+
+  @media (max-width: 960px) {
+    .container { flex-direction: column; }
+    aside { width: 100%; position: static; max-height: none; }
+    .lecture-body { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <h1>Аналитическая геометрия — 1 семестр (2026)</h1>
+      <p>Рукописный конспект лекций К. В. Сторожука (Лекции 1–15) с привязкой ко всем 62 экзаменационным вопросам</p>
+    </div>
+    <a href="../index.html" class="back-link">← На главную сессии</a>
+  </div>
+</header>
+
+<div class="container">
+  <aside>
+    <h3>Навигация по лекциям (1–15)</h3>
+    <ul class="nav-list" id="sidebarNav"></ul>
+  </aside>
+
+  <main>
+    <!-- Сводка объема -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">Всего кадров (разворотов)</div>
+        <div class="val">62 разворота</div>
+        <div class="sub">images/001.jpg … images/062.jpg</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Физический объем тетради</div>
+        <div class="val">124 страницы</div>
+        <div class="sub">48 стр. А5 (001–024) + 76 стр. А4 (025–062)</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Единый эквивалент А4</div>
+        <div class="val">100 страниц А4</div>
+        <div class="sub">Пересчет: 2 стр. А5 = 1 стр. А4</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Охват программы</div>
+        <div class="val">Билеты 1–62 (100%)</div>
+        <div class="sub">Все леммы, теоремы 1–19, предл. A и B</div>
+      </div>
+    </div>
+
+    <!-- Планировщик подготовки -->
+    <div class="planner-box">
+      <div class="planner-header">
+        <h2>Планировщик подготовки по реальному объему (100 стр. А4)</h2>
+        <div class="planner-controls">
+          <label for="daysInput" style="font-size:13px;font-weight:600;">Дней до экзамена:</label>
+          <input type="number" id="daysInput" min="1" max="30" value="5">
+          <span id="dailyNorm" style="font-size:13px;color:var(--primary);font-weight:700;">≈ 20.0 стр. А4 / день</span>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;">
+        <span>Прогресс изучения конспекта:</span>
+        <strong id="progressText">0 / 100 стр. А4 (0%)</strong>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="day-plan-grid" id="dayPlanGrid"></div>
+    </div>
+
+    <!-- Фильтры -->
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Поиск по теме, лемме или теореме (например: Грама, Эйлера, Аполлония, Фредгольма)...">
+      <select id="ticketSelect">
+        <option value="">Все билеты (1–62)</option>
+      </select>
+      <select id="formatSelect">
+        <option value="">Все форматы (А5 + А4)</option>
+        <option value="A5">Только тетрадь А5 (кадры 001–024)</option>
+        <option value="A4">Только тетрадь А4 (кадры 025–062)</option>
+      </select>
+      <button class="btn" onclick="toggleAll(false)">Развернуть все</button>
+      <button class="btn" onclick="toggleAll(true)">Свернуть все</button>
+    </div>
+
+    <!-- Сводная таблица -->
+    <details class="summary-table-box">
+      <summary>Сводная таблица всех 15 лекций, страниц и билетов (нажмите, чтобы открыть)</summary>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Лекция и дата</th>
+              <th>Кадры</th>
+              <th>Формат</th>
+              <th>Стр. тетради</th>
+              <th>Экв. А4</th>
+              <th>Основные темы</th>
+              <th>Билеты</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <!-- Карточки лекций -->
+    <div id="lecturesContainer"></div>
+  </main>
+</div>
+
+<!-- Лайтбокс -->
+<div class="lightbox" id="lightbox">
+  <div class="lb-bar">
+    <span id="lbTitle">Кадр 001</span>
+    <div style="display:flex;gap:8px;">
+      <button class="lb-btn" onclick="lbPrev()">← Назад</button>
+      <button class="lb-btn" onclick="lbRotate()">Повернуть 90°</button>
+      <button class="lb-btn" onclick="lbNext()">Вперед →</button>
+      <button class="lb-btn" onclick="closeLightbox()">Закрыть (Esc)</button>
+    </div>
+  </div>
+  <div class="lb-img-area" onclick="closeLightbox()">
+    <img id="lbImg" src="" alt="" onclick="event.stopPropagation()">
+  </div>
+</div>
+
+<script>
+const lecturesData = [
+  {
+    id: 1,
+    title: "Лекция № 1",
+    date: "02.09.26",
+    format: "A5",
+    tickets: [1, 2, 3],
+    topics: "Векторные (линейные) пространства: аксиомы 1–8, примеры (R^n, многочлены R[x]). Базис, линейная комбинация, определение линейной зависимости/независимости, Лемма 1 (критерий линейной зависимости через нетривиальную комбинацию нуля), определение базиса (в т.ч. бесконечного, пример R[x]).",
+    spreads: [
+      { file: "001.jpg", desc: "Титул, литература (Александров, Погорелов, Моденов, Пархоменко), аксиомы 1–2 векторного пространства" },
+      { file: "002.jpg", desc: "Аксиомы 3–8, примеры R^n и R[x], линейная комбинация, начало линейной зависимости" },
+      { file: "003.jpg", desc: "Определение линейной (не)зависимости, Лемма 1 и её доказательство" },
+      { file: "004.jpg", desc: "Определение базиса, замечание о бесконечном базисе R[x], теорема о существовании и равномощности базисов" },
+      { file: "005.jpg", desc: "Критерий конечного базиса (условия а и б)" }
+    ]
+  },
+  {
+    id: 2,
+    title: "Лекция № 2",
+    date: "09.09.26",
+    format: "A5",
+    tickets: [2, 3, 4, 5],
+    topics: "Единственность разложения по базису. Лемма 2 (о замене) и следствия (независимость числа векторов базиса от выбора базиса, размерность dim V). Векторные подпространства, дополнение ЛНС до базиса. Координаты вектора и их свойства, изоморфизм V и R^n, примеры базисов. Аффинные пространства (E, V, o) и операция (A, B) -> AB.",
+    spreads: [
+      { file: "006.jpg", desc: "Критерий базиса, единственность разложения, Лемма 2 (о замене) с доказательством" },
+      { file: "007.jpg", desc: "Следствия из Леммы 2 (dim V), определение векторного подпространства, дополнение до базиса" },
+      { file: "008.jpg", desc: "Координаты вектора по базису, свойства координат (1–3), биективность отображения на R^n" },
+      { file: "009.jpg", desc: "Изоморфизм V и R^n, примеры базисов (стандартный в R^n, R^3, многочлены степени <= n-1). Аффинные пространства: определение и аксиомы" },
+      { file: "010.jpg", desc: "Аксиомы аффинного пространства, следствие A o 0 = A, операция откладывания вектора (A, B) -> AB и её свойства" },
+      { file: "011.jpg", desc: "Аффинная система координат (а.с.к.), координаты точки, Лемма 3 (x_i(N) = x_i(M) + (MN)_i), размерность аффинного пространства" }
+    ]
+  },
+  {
+    id: 3,
+    title: "Лекция № 3",
+    date: "16.09.26",
+    format: "A5",
+    tickets: [6, 7, 8],
+    topics: "Аффинные подпространства: определение, направляющее подпространство V(E_1), Лемма 4 (независимость V_A(E_1) от точки A) и следствия. Примеры аффинных пространств. Параллельные аффинные подпространства и Теорема 1 (связь параллельности со вложением направляющих пространств). Параметрические уравнения и формула замены аффинных координат.",
+    spreads: [
+      { file: "012.jpg", desc: "Определение аффинного подпространства, направляющее пространство V(E_1), формулировка Леммы 4" },
+      { file: "013.jpg", desc: "Доказательство Леммы 4 и следствия о направляющих векторах" },
+      { file: "014.jpg", desc: "Примеры аффинных подпространств в R^n. Определение параллельных аффинных подпространств, начало Теоремы 1" },
+      { file: "015.jpg", desc: "Доказательство Теоремы 1 (случай 2: существование объемлющего E_3)" },
+      { file: "016.jpg", desc: "Окончание доказательства Теоремы 1. Начало темы: параметрические уравнения и замена аффинных координат" },
+      { file: "017.jpg", desc: "Вывод параметрических уравнений аффинного подпространства и формулы замены координат (от а.с.к. I к а.с.к. II)" }
+    ]
+  },
+  {
+    id: 4,
+    title: "Лекция № 4",
+    date: "23.09.26",
+    format: "A5",
+    tickets: [8, 9, 10, 11],
+    topics: "Прямые в аффинном пространстве (параметрические и канонические уравнения). Деление отрезка в данном отношении (вывод формулы координат, понятие отрезка [AB] через выпуклую комбинацию). Гиперплоскости: определение, уравнение 1-й степени, Теорема 2 (о задании гиперплоскости уравнением 1-й степени в любой а.с.к.).",
+    spreads: [
+      { file: "018.jpg", desc: "Параметрические и канонические уравнения прямой. Деление отрезка в данном отношении" },
+      { file: "019.jpg", desc: "Определение отрезка [AB] через t_1, t_2 >= 0 (t_1 + t_2 = 1). Определение гиперплоскости и Теорема 2 (п. 1)" },
+      { file: "020.jpg", desc: "Доказательство Теоремы 2 (п. 1 и начало п. 2: переход к произвольной а.с.к.)" },
+      { file: "021.jpg", desc: "Окончание доказательства п. 2 и доказательство п. 3 Теоремы 2 (пропорциональность уравнений одной гиперплоскости)" }
+    ]
+  },
+  {
+    id: 5,
+    title: "Лекция № 5",
+    date: "30.09.26",
+    format: "A5 + A4",
+    tickets: [11, 12, 13],
+    topics: "Условие параллельности вектора и гиперплоскости, определитель порядка n и критерий линейной зависимости (из алгебры), уравнение гиперплоскости через точку и n-1 вектор, уравнения прямой на плоскости и плоскости в R^3. Теорема 3 (условие параллельности гиперплоскостей). Полупространства и Лемма 5 (задание полупространства неравенством 1-й степени). Скалярное произведение и евклидовы пространства (переход на А4 с кадра 025).",
+    spreads: [
+      { file: "022.jpg", desc: "Условие параллельности вектора и гиперплоскости, параметрическое задание гиперплоскости, напоминание об определителях" },
+      { file: "023.jpg", desc: "Уравнение гиперплоскости через определитель, прямая на плоскости, плоскость в R^3, Теорема 3 (параллельность гиперплоскостей)" },
+      { file: "024.jpg", desc: "Окончание доказательства Теоремы 3. Определение полупространства и постановка Леммы 5 (последний разворот А5)" },
+      { file: "025.jpg", desc: "НАЧАЛО ЛИСТОВ А4: Доказательство Леммы 5 о полупространствах E^+ и E^-" },
+      { file: "026.jpg", desc: "Скалярное произведение: аксиомы (1–7), евклидово пространство, длина вектора, неравенство Коши–Буняковского (Шварца), угол между векторами, неравенство Минковского" }
+    ]
+  },
+  {
+    id: 6,
+    title: "Лекция № 6",
+    date: "07.10.26",
+    format: "A4",
+    tickets: [13, 14, 15, 16, 17],
+    topics: "Стандартное скалярное произведение в R^n и неравенство Коши. Матрица Грама системы векторов и базиса, ортонормированные базисы, линейная независимость ортонормированной системы. Теорема 4 (метод ортогонализации Грама–Шмидта) и следствие о существовании ОНБ. Метризованные аффинные пространства, свойства расстояния, прямоугольная система координат (п.с.к.). Ортогональное проектирование (Лемма 6).",
+    spreads: [
+      { file: "027.jpg", desc: "Стандартное скалярное произведение в R^n. Матрица Грама, ортонормированный базис, формулировка Теоремы 4" },
+      { file: "028.jpg", desc: "Доказательство Теоремы 4 (ортогонализация Грама–Шмидта). Метризованные аффинные пространства и свойства расстояния" },
+      { file: "029.jpg", desc: "Прямоугольная система координат, формула расстояния, Лемма 6 (ортогональное проектирование на подпространство)" }
+    ]
+  },
+  {
+    id: 7,
+    title: "Лекция № 7",
+    date: "14.10.26",
+    format: "A4",
+    tickets: [18, 19, 20, 21, 22, 23],
+    topics: "Расстояние от точки до гиперплоскости (Лемма 7 и вывод координатной формулы). Матрица перехода (A/B), Лемма 8 (матрица композиции переходов), Лемма 9 (матрица Грама и переход к ОНБ), Лемма 10 (связь матрицы перехода и матриц Грама), ортогональные матрицы и Лемма 11 (критерий ортонормированности базиса). Теорема 5 (скалярное произведение в конечномерном пространстве). Непрерывные отображения в множество базисов и Лемма 12 (отношение одинаковой ориентированности).",
+    spreads: [
+      { file: "030.jpg", desc: "Расстояние от точки до гиперплоскости (Лемма 7 и вывод формулы в п.с.к.). Матрица перехода и Лемма 8" },
+      { file: "031.jpg", desc: "Лемма 9, Лемма 10 (связь C_A и C_B через матрицу перехода), ортогональные матрицы и Лемма 11" },
+      { file: "032.jpg", desc: "Теорема 5 (скалярное произведение в конечномерном пространстве). Непрерывные деформации базисов" },
+      { file: "033.jpg", desc: "Лемма 12 (одинаковая ориентированность базисов — отношение эквивалентности) и начало Теоремы 6" },
+      { file: "034.jpg", desc: "Доказательство Теоремы 6 (признак одинаковой ориентированности det(B_1/B_2) > 0 через элементарные деформации)" }
+    ]
+  },
+  {
+    id: 8,
+    title: "Лекция № 8",
+    date: "21.10.26",
+    format: "A4",
+    tickets: [24, 25, 26, 27, 28],
+    topics: "Теорема 7 (две ориентации конечномерного пространства). Объем параллелепипеда: Лемма 13 (разбиение вектора на составляющую в подпространстве и ортогональную), индуктивное определение объема, Лемма 14 (критерий равенства объема нулю — линейная зависимость), Лемма 15 (связь объема с ортогонализацией и матрицей Грама), Лемма 16 и Теорема 8 (объем при переходе к ОНБ и отношение объемов).",
+    spreads: [
+      { file: "035.jpg", desc: "Теорема 7 (ориентация векторного пространства). Лемма 13 (разбиение вектора на составляющие)" },
+      { file: "036.jpg", desc: "Определение объема параллелепипеда, Лемма 14 (D = 0 <=> ЛЗ) и Лемма 15 (D_k = sqrt(det G))" },
+      { file: "037.jpg", desc: "Окончание Леммы 15, Лемма 16 (|det U| = 1) и Теорема 8 (D_A = |det(A/E)| в ОНБ)" }
+    ]
+  },
+  {
+    id: 9,
+    title: "Лекция № 9",
+    date: "28.10.26",
+    format: "A4",
+    tickets: [28, 29, 30, 31, 32, 33],
+    topics: "Следствие 6 (отношение объемов). Смешанное произведение векторов в ориентированном R^3: определение, Лемма 17 (вычисление через определитель и алгебраические свойства). Векторное произведение [a, b]: определение, Лемма 18 (связь со смешанным произведением), свойства (1–8, двойное векторное произведение, тождество Якоби). Расстояния от точки до подпространства, до прямой и между скрещивающимися прямыми в R^3. Диагональ, объем и двугранные углы параллелепипеда, сферическая теорема синусов.",
+    spreads: [
+      { file: "038.jpg", desc: "Следствие 6 (отношение объемов). Смешанное произведение векторов и Лемма 17" },
+      { file: "039.jpg", desc: "Векторное произведение: определение, существование и единственность, Лемма 18, свойство 1 (определитель)" },
+      { file: "040.jpg", desc: "Свойства векторного произведения (2–8, двойное векторное произведение, алгебра Ли). Расстояние от точки до подпространства и до прямой" },
+      { file: "041.jpg", desc: "Расстояние между скрещивающимися прямыми. Длина диагонали, объем и косинусы двугранных углов параллелепипеда" }
+    ]
+  },
+  {
+    id: 10,
+    title: "Лекция № 10",
+    date: "11.11.26",
+    format: "A4",
+    tickets: [33, 34, 35, 36, 37],
+    topics: "Теорема синусов в сферической геометрии. Линейные отображения векторных пространств, ядро Ker и образ Im, свойства (1–5, dim V = dim Ker + dim Im). Аффинные отображения аффинных пространств: определение, Лемма 19 (эквивалентность с линейностью порожденного отображения f_A). Теорема 9 (аффинность композиции и обратного отображения). Лемма 20 (аффинность образа подпространства и его размерность).",
+    spreads: [
+      { file: "042.jpg", desc: "Сферическая теорема синусов. Линейные отображения, Ker и Im. Определение аффинного отображения и Лемма 19" },
+      { file: "043.jpg", desc: "Теорема 9 (композиция и обратное отображение), Предложение 1 и Лемма 20 (образ аффинного подпространства)" }
+    ]
+  },
+  {
+    id: 11,
+    title: "Лекция № 11",
+    date: "18.11.26",
+    format: "A4",
+    tickets: [37, 38, 39, 40, 41],
+    topics: "Следствие из Леммы 20. Теорема 10 (координатная и матричная запись аффинного отображения X' = LX + B). Изменение формул аффинного отображения при переходе к другим а.с.к. Собственные и несобственные аффинные преобразования, инвариантность отношения объемов. Изометрические отображения (движения) и Теорема 11 (аффинность изометрии).",
+    spreads: [
+      { file: "044.jpg", desc: "Следствие из Леммы 20. Теорема 10 (задание аффинного отображения формулами в а.с.к.)" },
+      { file: "045.jpg", desc: "Матричная форма X' = LX + B, изменение формул при замене а.с.к. Собственные и несобственные аффинные преобразования" },
+      { file: "046.jpg", desc: "Инвариантность отношения объемов при аффинных преобразованиях. Изометрические отображения и Теорема 11 (п. 1)" }
+    ]
+  },
+  {
+    id: 12,
+    title: "Лекция № 12",
+    date: "25.11.26",
+    format: "A4",
+    tickets: [42, 43, 44, 45, 46, 47],
+    topics: "Окончание Теоремы 11 и Теорема 12 (критерий изометричности через ортогональность матрицы в п.с.к.). Признак существования обратного отображения (Лемма 21 и Теорема 13). Теорема 14 (задание обратимого аффинного отображения реперами). Ортогональные матрицы 2-го порядка (Лемма 22). Изменение матрицы собственного преобразования плоскости при замене п.с.к. (Лемма 23). Поворот, скользящая симметрия и Теорема 15 (собственные изометрии плоскости).",
+    spreads: [
+      { file: "047.jpg", desc: "Окончание Теоремы 11, Теорема 12 (критерий изометрии), Лемма 21 и Теорема 13 (обратимость аффинного отображения)" },
+      { file: "048.jpg", desc: "Теорема 14 (задание реперами). Свойства ортогональных матриц и Лемма 22 (ортогональные матрицы 2x2)" },
+      { file: "049.jpg", desc: "Лемма 23 (матрица поворота при смене п.с.к.), собственные и несобственные изометрии плоскости, Теорема 15" }
+    ]
+  },
+  {
+    id: 13,
+    title: "Лекция № 13",
+    date: "02.12.26",
+    format: "A4",
+    tickets: [47, 48, 49, 50],
+    topics: "Окончание Теоремы 15. Теорема 16 (классификация несобственных изометрических преобразований плоскости: осевая и скользящая симметрия). Изометрии трехмерного пространства: Лемма 24 (существование собственного вектора e_1 с собственным значением +1 или -1), Теорема 17 (классификация собственных изометрий R^3: параллельный перенос, поворот вокруг оси, винтовое движение).",
+    spreads: [
+      { file: "050.jpg", desc: "Окончание Теоремы 15 и Теорема 16 (несобственные изометрии плоскости — скользящая симметрия)" },
+      { file: "051.jpg", desc: "Упрощение формулы скользящей симметрии. Начало изометрий R^3: Лемма 24 (существование вектора f(e_1) = +-e_1)" },
+      { file: "052.jpg", desc: "Окончание Леммы 24 и доказательство Теоремы 17 (собственные изометрии трехмерного пространства — винтовое движение)" }
+    ]
+  },
+  {
+    id: 14,
+    title: "Лекция № 14",
+    date: "09.12.26",
+    format: "A4",
+    tickets: [50, 51, 52, 53, 54, 55, 56],
+    topics: "Теорема 18 (несобственные изометрии R^3: зеркально-поворотное движение / скользящее отражение). Углы Эйлера (прецессия, нутация, собственное вращение и разложение ортогональной матрицы 3x3). Кривые второго порядка: Эллипс (Предложение А — каноническое уравнение, элементы, эксцентриситет, директрисы, директориальное свойство, касательная, оптическое свойство, сопряженные диаметры, параметрические уравнения, Теорема 19 Аполлония). Начало Гиперболы (Предложение В).",
+    spreads: [
+      { file: "053.jpg", desc: "Теорема 18 (несобственные изометрии R^3). Углы Эйлера (начало)" },
+      { file: "054.jpg", desc: "Матрица углов Эйлера. Эллипс: определение, вывод канонического уравнения (Предложение А)" },
+      { file: "055.jpg", desc: "Исследование формы эллипса, эксцентриситет, директрисы и директориальное свойство. Секущая и касательная" },
+      { file: "056.jpg", desc: "Уравнение касательной к эллипсу, оптическое свойство, сопряженные диаметры эллипса" },
+      { file: "057.jpg", desc: "Параметрические уравнения эллипса и Теорема 19 (Теорема Аполлония). Гипербола: определение и Предложение В" }
+    ]
+  },
+  {
+    id: 15,
+    title: "Лекция № 15",
+    date: "16.12.26",
+    format: "A4",
+    tickets: [57, 58, 59, 60, 61, 62],
+    topics: "Гипербола: форма, асимптоты, директориальное свойство, касательная, оптическое свойство, сопряженные диаметры, уравнение в асимптотах и постоянство площади параллелограмма. Парабола: определение, каноническое уравнение y^2 = 2px, касательная, оптическое свойство, сопряженные диаметры. Полярная система координат и общее полярное уравнение эллипса, гиперболы и параболы r = p / (1 - e cos phi).",
+    spreads: [
+      { file: "058.jpg", desc: "Исследование гиперболы, асимптоты, директориальное свойство гиперболы, уравнение секущей" },
+      { file: "059.jpg", desc: "Касательная и оптическое свойство гиперболы, сопряженные диаметры и уравнение гиперболы в асимптотах" },
+      { file: "060.jpg", desc: "Задача о площади параллелограмма под гиперболой. Парабола: определение, уравнение y^2 = 2px, касательная" },
+      { file: "061.jpg", desc: "Оптическое свойство и сопряженные диаметры параболы. Полярная система координат и вывод полярного уравнения коник" },
+      { file: "062.jpg", desc: "Итоговое полярное уравнение r = p / (1 - e cos phi) для эллипса (e < 1), гиперболы (e > 1) и параболы (e = 1)" }
+    ]
+  }
+];
+
+// Подсчет страниц А4 для каждой лекции (A5: 1 кадр = 1 стр А4, A4: 1 кадр = 2 стр А4)
+lecturesData.forEach(lec => {
+  let a4eq = 0;
+  let physPages = lec.spreads.length * 2;
+  lec.spreads.forEach(sp => {
+    const num = parseInt(sp.file.slice(0, 3), 10);
+    a4eq += (num <= 24) ? 1 : 2;
+  });
+  lec.a4eq = a4eq;
+  lec.physPages = physPages;
+});
+
+const STORAGE_KEY = "angem_done_lectures_v1";
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+let rotations = {};
+
+// Заполнение выпадающего списка билетов 1..62
+const ticketSelect = document.getElementById("ticketSelect");
+for (let i = 1; i <= 62; i++) {
+  const opt = document.createElement("option");
+  opt.value = i;
+  opt.textContent = `Билет № ${i}`;
+  ticketSelect.appendChild(opt);
+}
+
+// Сводная таблица и сайдбар
+const sidebarNav = document.getElementById("sidebarNav");
+const summaryTableBody = document.getElementById("summaryTableBody");
+
+lecturesData.forEach(lec => {
+  const firstImg = lec.spreads[0].file.replace(".jpg", "");
+  const lastImg = lec.spreads[lec.spreads.length - 1].file.replace(".jpg", "");
+  const rangeStr = `${firstImg}–${lastImg}`;
+
+  // Sidebar
+  const li = document.createElement("li");
+  li.innerHTML = `<a href="#lec-${lec.id}" id="nav-link-${lec.id}">
+    <span>${lec.title} (${lec.date})</span>
+    <span class="nav-meta">${lec.a4eq} стр. А4</span>
+  </a>`;
+  sidebarNav.appendChild(li);
+
+  // Summary table
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+    <td><strong>${lec.title}</strong> (${lec.date})</td>
+    <td>${rangeStr}</td>
+    <td>${lec.format}</td>
+    <td>${lec.physPages} стр.</td>
+    <td><strong>${lec.a4eq} стр. А4</strong></td>
+    <td>${lec.topics.split(".")[0]}.</td>
+    <td>${lec.tickets.join(", ")}</td>
+  `;
+  summaryTableBody.appendChild(tr);
+});
+
+// Рендер карточек лекций
+const container = document.getElementById("lecturesContainer");
+
+function renderLectures() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const tFilter = document.getElementById("ticketSelect").value;
+  const fFilter = document.getElementById("formatSelect").value;
+
+  container.innerHTML = "";
+
+  lecturesData.forEach(lec => {
+    if (tFilter && !lec.tickets.includes(Number(tFilter))) return;
+    if (fFilter === "A5" && lec.id > 5) return;
+    if (fFilter === "A4" && lec.id < 5) return;
+
+    const fullText = `${lec.title} ${lec.date} ${lec.topics} ${lec.spreads.map(s => s.desc).join(" ")}`.toLowerCase();
+    if (q && !fullText.includes(q)) return;
+
+    const isDone = !!doneMap[lec.id];
+    const card = document.createElement("div");
+    card.className = `lecture-card ${isDone ? "completed" : ""}`;
+    card.id = `lec-${lec.id}`;
+
+    const badgeClass = lec.format === "A5" ? "badge-a5" : "badge-a4";
+    const ticketsHtml = lec.tickets.map(t => `<span class="ticket-pill">Билет ${t}</span>`).join("");
+
+    const spreadsHtml = lec.spreads.map(sp => {
+      const num = parseInt(sp.file.slice(0, 3), 10);
+      const fmtLabel = num <= 24 ? "А5 (2 стр. А5 = 1 стр. А4)" : "А4 (2 стр. А4)";
+      const rot = rotations[sp.file] || 0;
+      return `
+        <div class="spread-item">
+          <div class="spread-top">
+            <span><strong>images/${sp.file}</strong> • ${fmtLabel}</span>
+            <button class="btn" style="padding:2px 8px;font-size:11px;" onclick="rotateImg('${sp.file}')">↻ 90°</button>
+          </div>
+          <div class="spread-img-wrap" onclick="openLightbox('${sp.file}', '${lec.title}: ${sp.desc.replace(/'/g, "")}')">
+            <img id="img-${sp.file}" src="images/${sp.file}" alt="${sp.desc}" loading="lazy" style="transform:rotate(${rot}deg)">
+          </div>
+          <div class="spread-caption">${sp.desc}</div>
+        </div>
+      `;
+    }).join("");
+
+    card.innerHTML = `
+      <div class="lecture-header" onclick="toggleCard(${lec.id})">
+        <div style="flex:1;">
+          <div class="lecture-title-row">
+            <span class="lecture-title">${lec.title} от ${lec.date}</span>
+            <span class="badge ${badgeClass}">${lec.format}</span>
+            <span class="badge badge-vol">${lec.spreads.length} разворотов • ${lec.physPages} стр. тетради = ${lec.a4eq} стр. А4</span>
+          </div>
+          <div class="tickets-row">${ticketsHtml}</div>
+          <div class="lecture-topics">${lec.topics}</div>
+        </div>
+        <div class="lecture-actions" onclick="event.stopPropagation()">
+          <label class="done-label">
+            <input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleDone(${lec.id}, this.checked)">
+            Пройдено
+          </label>
+        </div>
+      </div>
+      <div class="lecture-body">${spreadsHtml}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function toggleCard(id) {
+  const el = document.getElementById(`lec-${id}`);
+  if (el) el.classList.toggle("collapsed");
+}
+
+function toggleAll(collapse) {
+  document.querySelectorAll(".lecture-card").forEach(c => {
+    if (collapse) c.classList.add("collapsed");
+    else c.classList.remove("collapsed");
+  });
+}
+
+function toggleDone(id, state) {
+  doneMap[id] = state;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  updateProgress();
+  renderLectures();
+}
+
+function updateProgress() {
+  let doneA4 = 0;
+  lecturesData.forEach(lec => {
+    const navEl = document.getElementById(`nav-link-${lec.id}`);
+    if (doneMap[lec.id]) {
+      doneA4 += lec.a4eq;
+      if (navEl) navEl.classList.add("done-nav");
+    } else {
+      if (navEl) navEl.classList.remove("done-nav");
+    }
+  });
+  const pct = Math.round((doneA4 / 100) * 100);
+  document.getElementById("progressText").textContent = `${doneA4} / 100 стр. А4 (${pct}%)`;
+  document.getElementById("progressBar").style.width = `${pct}%`;
+}
+
+// Планировщик по дням
+function updatePlanner() {
+  const days = Math.max(1, Math.min(30, parseInt(document.getElementById("daysInput").value, 10) || 5));
+  const norm = (100 / days).toFixed(1);
+  document.getElementById("dailyNorm").textContent = `≈ ${norm} стр. А4 / день`;
+
+  const grid = document.getElementById("dayPlanGrid");
+  grid.innerHTML = "";
+
+  let buckets = Array.from({ length: days }, () => ({ lecs: [], pages: 0 }));
+  let curDay = 0;
+  let acc = 0;
+
+  lecturesData.forEach(lec => {
+    if (curDay < days - 1 && acc + lec.a4eq / 2 > (100 / days) * (curDay + 1)) {
+      curDay++;
+    }
+    buckets[curDay].lecs.push(`${lec.title.replace("Лекция ", "Лек. ")} (${lec.a4eq} с.)`);
+    buckets[curDay].pages += lec.a4eq;
+    acc += lec.a4eq;
+  });
+
+  buckets.forEach((b, idx) => {
+    const div = document.createElement("div");
+    div.className = "day-card";
+    div.innerHTML = `
+      <strong>День ${idx + 1} — ${b.pages} стр. А4</strong>
+      <div>${b.lecs.length ? b.lecs.join(", ") : "Повторение сложных билетов"}</div>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function rotateImg(file) {
+  rotations[file] = ((rotations[file] || 0) + 90) % 360;
+  const img = document.getElementById(`img-${file}`);
+  if (img) img.style.transform = `rotate(${rotations[file]}deg)`;
+}
+
+// Lightbox
+const allFiles = lecturesData.flatMap(l => l.spreads.map(s => ({
+  file: s.file,
+  title: `${l.title} (${l.date}) — ${s.desc}`
+})));
+let lbIdx = 0;
+
+function openLightbox(file, title) {
+  lbIdx = allFiles.findIndex(x => x.file === file);
+  if (lbIdx < 0) lbIdx = 0;
+  showLb();
+  document.getElementById("lightbox").classList.add("open");
+}
+
+function showLb() {
+  const item = allFiles[lbIdx];
+  const rot = rotations[item.file] || 0;
+  document.getElementById("lbTitle").textContent = `[${lbIdx + 1}/62] ${item.title}`;
+  const img = document.getElementById("lbImg");
+  img.src = `images/${item.file}`;
+  img.style.transform = `rotate(${rot}deg)`;
+}
+
+function lbPrev() {
+  lbIdx = (lbIdx - 1 + allFiles.length) % allFiles.length;
+  showLb();
+}
+
+function lbNext() {
+  lbIdx = (lbIdx + 1) % allFiles.length;
+  showLb();
+}
+
+function lbRotate() {
+  const item = allFiles[lbIdx];
+  rotateImg(item.file);
+  showLb();
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+}
+
+document.addEventListener("keydown", e => {
+  if (!document.getElementById("lightbox").classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft") lbPrev();
+  if (e.key === "ArrowRight") lbNext();
+});
+
+document.getElementById("searchInput").addEventListener("input", renderLectures);
+document.getElementById("ticketSelect").addEventListener("change", renderLectures);
+document.getElementById("formatSelect").addEventListener("change", renderLectures);
+document.getElementById("daysInput").addEventListener("input", updatePlanner);
+
+updateProgress();
+updatePlanner();
+renderLectures();
+</script>
+</body>
+</html>

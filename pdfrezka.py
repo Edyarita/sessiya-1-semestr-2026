@@ -1,8 +1,8 @@
 from pypdf import PdfReader
 import os
 
-pdf_path = "konspekt.pdf"
-out_dir = "images"
+pdf_path = "angemlectures.pdf"
+out_dir = "angem/images"
 os.makedirs(out_dir, exist_ok=True)
 
 reader = PdfReader(pdf_path)
