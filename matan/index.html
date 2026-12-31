@@ -8,6 +8,7 @@
   :root {
     --bg: #f4f6f9;
     --card: #ffffff;
+    --soft: #f8fafc;
     --primary: #7c3aed;
     --primary-dark: #5b21b6;
     --primary-light: #f5f3ff;
@@ -24,476 +25,379 @@
     --base-bg: #f1f5f9;
     --base-text: #475569;
     --success: #16a34a;
+    --success-bg: #dcfce7;
+    --radius: 14px;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
+    padding-bottom: 50px;
   }
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
 
-  .layout { display: flex; min-height: 100vh; }
-
-  .sidebar {
-    width: 310px;
-    background: var(--card);
-    border-right: 1px solid var(--border);
-    padding: 20px 16px;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow-y: auto;
-    flex-shrink: 0;
-  }
-  .sidebar h2 {
-    font-size: 16px;
-    color: var(--primary);
-    margin-bottom: 12px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid var(--primary-light);
-  }
-  .nav-section {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 12px 0 6px;
-    padding-left: 6px;
-  }
-  .nav-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 7px 10px;
-    margin-bottom: 3px;
-    border-radius: 8px;
-    text-decoration: none;
-    color: var(--text);
-    font-size: 12.5px;
-    transition: background 0.15s;
-  }
-  .nav-item:hover { background: var(--primary-light); }
-  .nav-item.done { color: var(--success); font-weight: 500; }
-  .nav-meta { font-size: 11px; color: var(--muted); white-space: nowrap; }
-
-  .main {
-    flex: 1;
-    padding: 24px 32px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .hero {
+  header {
     background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
     color: #fff;
-    padding: 24px 28px;
-    border-radius: 16px;
-    margin-bottom: 24px;
-    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.18);
+    padding: 20px 0 24px;
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.22);
   }
-  .hero h1 { font-size: 24px; margin-bottom: 6px; }
-  .hero p { font-size: 14px; opacity: 0.92; }
-  .back-btn {
-    display: inline-block;
-    margin-top: 12px;
-    background: rgba(255,255,255,0.18);
+  .top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .back-link {
+    background: rgba(255,255,255,0.16);
     color: #fff;
     text-decoration: none;
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 99px;
+    font-size: 13.5px;
     font-weight: 600;
-    border: 1px solid rgba(255,255,255,0.3);
-    transition: background 0.15s;
+    border: 1px solid rgba(255,255,255,0.28);
   }
-  .back-btn:hover { background: rgba(255,255,255,0.28); }
+  .back-link:hover { background: rgba(255,255,255,0.26); }
+  .subject-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab-link {
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 7px 16px;
+    border-radius: 99px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .tab-link:hover { background: rgba(255,255,255,0.24); }
+  .tab-link.active { background: #fff; color: var(--primary-dark); border-color: #fff; }
+  header h1 { font-size: 24px; margin-bottom: 4px; }
+  header p { opacity: 0.92; font-size: 14px; }
 
-  .grid-2 {
+  .dashboard {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-bottom: 24px;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 18px;
+    margin-top: 20px;
   }
-  @media (max-width: 900px) {
-    .layout { flex-direction: column; }
-    .sidebar { width: 100%; height: auto; position: static; }
-    .grid-2 { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 860px) { .dashboard { grid-template-columns: 1fr; } }
 
-  .panel {
+  .dash-card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
   }
-  .panel h3 {
-    font-size: 16px;
-    margin-bottom: 14px;
+  .dash-title {
+    font-size: 15px;
+    font-weight: 700;
     color: var(--primary);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .stat-row {
+    margin-bottom: 12px;
     display: flex;
     justify-content: space-between;
-    padding: 7px 0;
-    border-bottom: 1px dashed var(--border);
-    font-size: 13.5px;
-    gap: 10px;
+    align-items: center;
   }
-  .stat-row:last-child { border-bottom: none; }
-  .stat-val { font-weight: 600; text-align: right; }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-card {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .stat-card .label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+  .stat-card .val { font-size: 18px; font-weight: 700; color: var(--primary); margin-top: 2px; }
+  .stat-card .sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
   .planner-controls {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
     flex-wrap: wrap;
+    gap: 8px;
+    background: var(--primary-light);
+    border: 1px solid #ddd6fe;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
   }
-  .planner-controls input, .planner-controls select {
-    padding: 6px 10px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
+  .planner-controls select, .planner-controls input {
+    padding: 5px 8px;
+    border: 1px solid #c4b5fd;
+    border-radius: 7px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     background: #fff;
+    color: var(--primary-dark);
   }
-  .planner-controls input { width: 70px; }
-  .progress-bar-wrap {
-    width: 100%;
-    height: 10px;
-    background: #e2e8f0;
+  .planner-controls input { width: 58px; text-align: center; }
+  .pace-pill {
+    background: #fff;
+    border: 1px solid #ddd6fe;
+    color: var(--primary-dark);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 10px;
     border-radius: 99px;
-    overflow: hidden;
-    margin: 10px 0;
   }
-  .progress-bar-fill {
-    height: 100%;
-    background: var(--success);
-    width: 0%;
-    transition: width 0.3s;
+  .progress-wrap { background: #e2e8f0; border-radius: 999px; height: 11px; overflow: hidden; margin-top: 8px; }
+  .progress-bar { background: var(--success); height: 100%; width: 0%; transition: width 0.3s; }
+  .section-box { margin-top: 20px; }
+  .section-head { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .day-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 10px;
   }
-  .plan-list {
-    max-height: 165px;
-    overflow-y: auto;
-    font-size: 13px;
-    background: #f8fafc;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-  }
-  .plan-day { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0; }
-  .plan-day:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-
-  .filters {
+  .day-card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px 20px;
-    margin-bottom: 24px;
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 13px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+  }
+  .day-card.done-day { background: var(--success-bg); border-color: #86efac; }
+  .day-card strong { color: var(--primary); display: block; margin-bottom: 4px; }
+
+  .controls {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-top: 18px;
     display: flex;
-    gap: 12px;
     flex-wrap: wrap;
+    gap: 10px;
     align-items: center;
   }
-  .filters input, .filters select {
+  .controls input[type="text"], .controls select {
     padding: 8px 12px;
     border: 1px solid var(--border);
     border-radius: 8px;
     font-size: 13.5px;
     background: #fff;
   }
-  .filters input { flex: 1; min-width: 220px; }
+  .controls input[type="text"] { flex: 1; min-width: 220px; }
   .btn {
     padding: 8px 14px;
     border-radius: 8px;
     border: 1px solid var(--border);
-    background: #f8fafc;
+    background: var(--soft);
     cursor: pointer;
     font-size: 13px;
-    font-weight: 500;
-    transition: all 0.15s;
+    font-weight: 600;
+    color: var(--text);
   }
   .btn:hover { background: #e2e8f0; }
+
+  details.summary-table-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-top: 14px;
+    overflow: hidden;
+  }
+  details.summary-table-box summary {
+    padding: 13px 16px;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--primary);
+    cursor: pointer;
+    background: var(--soft);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  th { background: #f8fafc; font-weight: 600; }
 
   .lecture-card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    margin-bottom: 20px;
+    border-radius: var(--radius);
+    margin-top: 14px;
     overflow: hidden;
     box-shadow: 0 2px 6px rgba(0,0,0,0.03);
   }
-  .lecture-card.completed { border-color: #86efac; }
+  .lecture-card.completed { border-left: 5px solid var(--success); border-color: #86efac; }
   .lecture-header {
-    padding: 16px 20px;
-    background: #f8fafc;
-    border-bottom: 1px solid var(--border);
+    padding: 14px 18px;
+    background: #fff;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 14px;
-    cursor: pointer;
-    user-select: none;
-  }
-  .lecture-header:hover { background: #f1f5f9; }
-  .lecture-title-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 6px;
+    cursor: pointer;
   }
-  .lecture-num {
-    font-weight: 700;
-    font-size: 16px;
-    color: var(--primary);
-  }
-  .badge {
-    font-size: 12px;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 6px;
-  }
+  .lecture-header:hover { background: var(--soft); }
+  .lecture-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lecture-title { font-size: 16px; font-weight: 700; color: var(--text); }
+  .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
   .badge-a5 { background: var(--a5-bg); color: var(--a5-badge); }
   .badge-a4 { background: var(--a4-bg); color: var(--a4-badge); }
   .badge-vol { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
-  .lecture-topics { font-size: 14px; color: var(--text); margin-bottom: 8px; }
-  .tickets-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
-  .ticket-tag {
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 2px 7px;
-    border-radius: 5px;
-    background: var(--ticket-bg);
-    color: var(--ticket-text);
-  }
-  .ticket-base {
-    background: var(--base-bg);
-    color: var(--base-text);
-  }
-
-  .lecture-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-  }
-  .check-label {
+  .tickets-row { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 5px; }
+  .ticket-tag { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--ticket-bg); color: var(--ticket-text); }
+  .ticket-base { background: var(--base-bg); color: var(--base-text); }
+  .lecture-topics { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .done-label {
     display: flex;
     align-items: center;
     gap: 6px;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
+    background: var(--soft);
     padding: 6px 10px;
     border-radius: 8px;
-    background: #fff;
     border: 1px solid var(--border);
   }
-  .check-label input { width: 16px; height: 16px; accent-color: var(--success); }
-
-  .lecture-body { padding: 20px; display: block; }
-  .lecture-card.collapsed .lecture-body { display: none; }
-
-  .spreads-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
-  }
-  .spread-item {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    background: #f8fafc;
-    display: flex;
-    flex-direction: column;
-  }
-  .spread-top {
-    padding: 8px 12px;
-    background: #fff;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .spread-img-wrap {
-    position: relative;
-    width: 100%;
-    height: 210px;
-    overflow: hidden;
-    background: #e2e8f0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: zoom-in;
-  }
-  .spread-img-wrap img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    transition: transform 0.2s;
-  }
-  .spread-caption {
-    padding: 8px 12px;
-    font-size: 12px;
-    color: var(--muted);
-    background: #fff;
+  .lecture-body {
+    padding: 16px;
     border-top: 1px solid var(--border);
-    flex: 1;
+    background: var(--soft);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 14px;
   }
+  .lecture-card.collapsed .lecture-body { display: none; }
+  .spread-item { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+  .spread-top { padding: 7px 12px; background: #f8fafc; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+  .spread-img-wrap { background: #0f172a; display: flex; justify-content: center; align-items: center; min-height: 230px; cursor: zoom-in; overflow: hidden; }
+  .spread-img-wrap img { max-width: 100%; max-height: 440px; display: block; transition: transform 0.2s; }
+  .spread-caption { padding: 8px 12px; font-size: 12px; color: var(--text); border-top: 1px solid var(--border); }
 
-  .lightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.92);
-    z-index: 1000;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 16px 24px;
-    color: #fff;
-  }
-  .lightbox.active { display: flex; }
-  .lb-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-  }
-  .lb-title { font-size: 15px; font-weight: 600; }
-  .lb-controls { display: flex; gap: 10px; }
-  .lb-btn {
-    background: rgba(255,255,255,0.15);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.3);
-    padding: 6px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 13px;
-  }
-  .lb-btn:hover { background: rgba(255,255,255,0.25); }
-  .lb-stage {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: auto;
-    margin: 12px 0;
-  }
-  .lb-stage img {
-    max-width: 95%;
-    max-height: 82vh;
-    object-fit: contain;
-    transition: transform 0.2s;
-  }
-  .lb-footer { text-align: center; font-size: 13px; color: #cbd5e1; }
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.94); z-index: 9999; flex-direction: column; justify-content: space-between; padding: 16px; }
+  .lightbox.open { display: flex; }
+  .lb-bar { display: flex; justify-content: space-between; align-items: center; color: #fff; font-size: 14px; gap: 12px; flex-wrap: wrap; }
+  .lb-img-area { flex: 1; display: flex; justify-content: center; align-items: center; overflow: auto; margin: 10px 0; }
+  .lb-img-area img { max-width: 96vw; max-height: 82vh; object-fit: contain; transition: transform 0.2s; }
+  .lb-btn { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13.5px; }
+  .lb-btn:hover { background: rgba(255,255,255,0.28); }
+  @media (max-width: 760px) { .lecture-body { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 
-<div class="layout">
-  <aside class="sidebar">
-    <h2>Навигация по конспекту</h2>
-    <div id="sidebar-list"></div>
-  </aside>
-
-  <main class="main">
-    <div class="hero">
-      <h1>Конспект лекций по математическому анализу (1-й семестр)</h1>
-      <p>Рукописные конспекты лекций И. М. Пупышева (по курсу С. К. Водопьянова / В. А. Зорича) • Главы 0–VI, Билеты 1–37</p>
-      <a href="../index.html" class="back-btn">← На главную сессии</a>
+<header>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../index.html" class="back-link">← На главную сессии</a>
+      <nav class="subject-tabs">
+        <a href="../vyshal/index.html" class="tab-link">Вышал</a>
+        <a href="../angem/index.html" class="tab-link">Ангем</a>
+        <a href="../dmta/index.html" class="tab-link">ДМТА</a>
+        <a href="index.html" class="tab-link active">Матан</a>
+      </nav>
     </div>
+    <h1>Математический анализ — 1 семестр (2026)</h1>
+    <p>Рукописные конспекты лекций И. М. Пупышева (по курсу С. К. Водопьянова / В. А. Зорича) • Главы 0–VI, Билеты 1–37</p>
+  </div>
+</header>
 
-    <div class="grid-2">
-      <div class="panel">
-        <h3>📊 Реальный объем конспекта</h3>
-        <div class="stat-row">
-          <span>Всего разворотов (файлов в <code>images/</code>):</span>
-          <span class="stat-val">140 шт. (001.jpg – 140.jpg)</span>
-        </div>
-        <div class="stat-row">
-          <span>Часть 1 • Тетрадь А5 (кадры 001–051):</span>
-          <span class="stat-val">102 стр. А5 (= 51.0 стр. А4)</span>
-        </div>
-        <div class="stat-row">
-          <span>Часть 2 • Тетрадь А4 (кадры 052–140):</span>
-          <span class="stat-val">178 стр. А4 (= 178.0 стр. А4)</span>
-        </div>
-        <div class="stat-row">
-          <span>Экзаменационный блок (Билеты 1–37, кадры 079–140):</span>
-          <span class="stat-val" style="color:var(--primary)">62 кадра = 124.0 стр. А4</span>
-        </div>
-        <div class="stat-row">
-          <span>Полный объем за семестр (001–140):</span>
-          <span class="stat-val">280 стр. / 229.0 стр. А4</span>
-        </div>
+<main class="container">
+  <section class="dashboard">
+    <div class="dash-card">
+      <div class="dash-title">
+        <span>📊 Реальный объём конспекта</span>
+        <span style="font-size:12px;color:var(--muted);font-weight:500;">2 стр. А5 = 1 стр. А4</span>
       </div>
-
-      <div class="panel">
-        <h3>📅 Планировщик подготовки по дням</h3>
-        <div class="planner-controls">
-          <label for="scope-select" style="font-size:13px;font-weight:600;">Режим:</label>
-          <select id="scope-select">
-            <option value="exam">Только билеты 1–37 (124 стр. А4)</option>
-            <option value="all">Весь семестр (229 стр. А4)</option>
-          </select>
-          <label for="days-input" style="font-size:13px;font-weight:600;">Дней:</label>
-          <input type="number" id="days-input" min="1" max="30" value="6">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="label">Всего разворотов</div>
+          <div class="val">140 кадров</div>
+          <div class="sub">images/001.jpg … 140.jpg</div>
         </div>
-        <div id="daily-norm" style="font-size:13px;color:var(--primary);font-weight:600;margin-bottom:6px;"></div>
-        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">
-          <span id="progress-text">Пройдено: 0.0 / 124.0 стр. А4</span>
-          <span id="progress-pct">0%</span>
+        <div class="stat-card">
+          <div class="label">Физический объем</div>
+          <div class="val">280 страниц</div>
+          <div class="sub">102 стр. А5 + 178 стр. А4</div>
         </div>
-        <div class="progress-bar-wrap">
-          <div class="progress-bar-fill" id="progress-fill"></div>
+        <div class="stat-card">
+          <div class="label">Экзаменационная часть</div>
+          <div class="val">124 стр. А4</div>
+          <div class="sub">Билеты 1–37 (079–140) • А5 (001–051)</div>
         </div>
-        <div class="plan-list" id="plan-list"></div>
+        <div class="stat-card">
+          <div class="label">Весь семестр (001–140)</div>
+          <div class="val">229 стр. А4</div>
+          <div class="sub">Включая базу (Главы 0–III)</div>
+        </div>
       </div>
     </div>
 
-    <div class="filters">
-      <input type="text" id="search-input" placeholder="Поиск по теме, теореме (например: Вейерштрасса, Тейлора, Лопиталя, Кантора)...">
-      <select id="ticket-select">
-        <option value="">Все билеты (1–37)</option>
-      </select>
-      <select id="block-select">
-        <option value="">Все разделы (001–140)</option>
-        <option value="exam">Только экзамен: Билеты 1–37 (079–140)</option>
-        <option value="base">База (Предел последовательности, Главы 0–III, 001–078)</option>
-      </select>
-      <button class="btn" onclick="toggleAll(false)">Развернуть все</button>
-      <button class="btn" onclick="toggleAll(true)">Свернуть все</button>
+    <div class="dash-card">
+      <div class="dash-title">
+        <span>📅 Планировщик и прогресс</span>
+        <span style="font-size:12px;color:var(--muted);font-weight:500;">Синхронизировано с главной</span>
+      </div>
+      <div class="planner-controls">
+        <select id="scopeSelect">
+          <option value="exam">Только билеты 1–37 (124 стр. А4)</option>
+          <option value="all">Весь семестр (229 стр. А4)</option>
+        </select>
+        <label for="daysInput" style="font-size:13px;font-weight:600;">Дней:
+          <input type="number" id="daysInput" min="1" max="45" value="6">
+        </label>
+        <span class="pace-pill" id="dailyNorm">≈ 20.7 стр. А4 / день</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13.5px;">
+        <span>Прогресс изучения конспекта:</span>
+        <strong id="progressText">0.0 / 124.0 стр. А4 (0%)</strong>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
     </div>
+  </section>
 
-    <div id="lectures-container"></div>
-  </main>
-</div>
+  <section class="section-box">
+    <div class="section-head">🗓 Плиточная сетка дней подготовки (по объёму стр. А4)</div>
+    <div class="day-plan-grid" id="dayPlanGrid"></div>
+  </section>
 
-<!-- Lightbox -->
+  <section class="controls">
+    <input type="text" id="searchInput" placeholder="Поиск по теме, теореме (Вейерштрасса, Тейлора, Лопиталя, Кантора)...">
+    <select id="ticketSelect"><option value="">Все билеты (1–37)</option></select>
+    <select id="blockSelect">
+      <option value="">Все разделы (001–140)</option>
+      <option value="exam">Только экзамен: Билеты 1–37 (079–140)</option>
+      <option value="base">База (Предел последовательности, Главы 0–III, 001–078)</option>
+    </select>
+    <button class="btn" onclick="toggleAll(false)">Развернуть все</button>
+    <button class="btn" onclick="toggleAll(true)">Свернуть все</button>
+  </section>
+
+  <details class="summary-table-box">
+    <summary>Сводная таблица всех 9 модулей, кадров и билетов (нажмите, чтобы открыть)</summary>
+    <div style="overflow-x:auto;padding:12px;">
+      <table>
+        <thead>
+          <tr><th>Модуль / Блок</th><th>Кадры</th><th>Формат</th><th>Стр. тетради</th><th>Экв. А4</th><th>Основные темы</th><th>Билеты</th></tr>
+        </thead>
+        <tbody id="summaryTableBody"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <div id="lecturesContainer"></div>
+</main>
 <div class="lightbox" id="lightbox">
-  <div class="lb-header">
-    <div class="lb-title" id="lb-title">Разворот</div>
-    <div class="lb-controls">
-      <button class="lb-btn" onclick="prevImg()">← Пред.</button>
-      <button class="lb-btn" onclick="nextImg()">След. →</button>
-      <button class="lb-btn" onclick="rotateLb()">↻ Повернуть 90°</button>
-      <button class="lb-btn" onclick="closeLb()">✕ Закрыть (Esc)</button>
+  <div class="lb-bar">
+    <span id="lbTitle">Кадр 001</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="lb-btn" onclick="lbPrev()">← Назад</button>
+      <button class="lb-btn" onclick="lbRotate()">↻ Повернуть 90°</button>
+      <button class="lb-btn" onclick="lbNext()">Вперед →</button>
+      <button class="lb-btn" onclick="closeLightbox()" style="background:#dc2626;border-color:#dc2626;">✕ Закрыть (Esc)</button>
     </div>
   </div>
-  <div class="lb-stage" onclick="closeLb()">
-    <img id="lb-img" src="" alt="" onclick="event.stopPropagation()">
+  <div class="lb-img-area" onclick="closeLightbox()">
+    <img id="lbImg" src="" alt="" onclick="event.stopPropagation()">
   </div>
-  <div class="lb-footer" id="lb-desc"></div>
 </div>
 
 <script>
@@ -545,14 +449,13 @@ function makeSpreads(start, end, descPrefix) {
   }
   return arr;
 }
-
 const LECTURES = [
   {
     id: 1,
     block: "base",
     title: "Блок 1. Введение и аксиоматика действительных чисел (03–10.09.26)",
     topics: "Глава 0 и Глава I (§§ 1–4). Логические символы, множества, аксиомы поля и порядка в ℝ, аксиома полноты (непрерывности), алгебраические свойства, модуль, верхние и нижние грани (sup и inf).",
-    tickets: [],
+    tickets: new Array(),
     spreads: [
       { file: "001.jpg", desc: "Введение, логические символы ∀, ∃, учебники Зорича и Водопьянова (03.09.26)" },
       { file: "002.jpg", desc: "§ 1. Аксиомы поля (1)–(9) для действительных чисел ℝ" },
@@ -576,8 +479,8 @@ const LECTURES = [
     id: 2,
     block: "base",
     title: "Блок 2. Индукция, бином Ньютона, принцип Архимеда, комплексные числа ℂ (14–17.09.26)",
-    topics: "Глава I (§§ 5–6). Индуктивные множества, принцип математической индукции, принцип минимального/максимального числа, бином Ньютона, неравенство Бернулли, принцип Архимеда, плотность ℚ и ℝ\ℚ, поле комплексных чисел ℂ и формула Муавра.",
-    tickets: [],
+    topics: "Глава I (§§ 5–6). Индуктивные множества, принцип математической индукции, принцип минимального/максимального числа, бином Ньютона, неравенство Бернулли, принцип Архимеда, плотность ℚ и ℝ\\ℚ, поле комплексных чисел ℂ и формула Муавра.",
+    tickets: new Array(),
     spreads: [
       { file: "017.jpg", desc: "§ 5. Индуктивные множества, пересечение индуктивных множеств" },
       { file: "018.jpg", desc: "Замкнутость ℕ относительно сложения и умножения" },
@@ -591,7 +494,7 @@ const LECTURES = [
       { file: "026.jpg", desc: "Плотность рациональных чисел ℚ в ℝ" },
       { file: "027.jpg", desc: "Целая часть числа [y], эквивалентная формулировка принципа Архимеда" },
       { file: "028.jpg", desc: "Иррациональность √2. § 6. Комплексные числа ℂ (17.09.26)" },
-      { file: "029.jpg", desc: "Плотность иррациональных чисел ℝ\ℚ и существование √2" },
+      { file: "029.jpg", desc: "Плотность иррациональных чисел ℝ\\ℚ и существование √2" },
       { file: "030.jpg", desc: "Тригонометрическая форма комплексного числа, формула Муавра" },
       { file: "031.jpg", desc: "Алгебраическая форма z = x + iy, сопряжение и модуль в ℂ" }
     ]
@@ -601,7 +504,7 @@ const LECTURES = [
     block: "base",
     title: "Блок 3. Отображения и мощность множеств (21–24.09.26)",
     topics: "Глава II (§§ 1–2). Отображения, образы и прообразы, суперпозиция (ассоциативность), инъекция, сюръекция, биекция, обратное отображение, график. Равномощность, счётные множества (ℤ, ℕ×ℕ, ℚ), континуальные множества и несчётность (0;1).",
-    tickets: [],
+    tickets: new Array(),
     spreads: [
       { file: "032.jpg", desc: "Примеры нахождения образов и прообразов множеств" },
       { file: "033.jpg", desc: "Глава II, § 1. Отображения, образ f(A) и прообраз f⁻¹(B)" },
@@ -617,12 +520,13 @@ const LECTURES = [
       { file: "043.jpg", desc: "Несчётность (0; 1), теорема Кантора–Бернштейна, Глава III (§ 1)" }
     ]
   },
+
   {
     id: 4,
     block: "base",
     title: "Блок 4. Предел последовательности, число e, критерий Коши (28.09–08.10.26)",
     topics: "Глава III (§§ 1–5). Предел последовательности, единственность, ограниченность, б.м. и б.б. последовательности, арифметические и порядковые свойства, теорема о зажатой, теорема Вейерштрасса о монотонной последовательности, число e, принцип вложенных отрезков, лемма Больцано–Вейерштрасса, критерий Коши.",
-    tickets: [],
+    tickets: new Array(),
     spreads: [
       { file: "044.jpg", desc: "Единственность предела и ограниченность сходящейся последовательности" },
       { file: "045.jpg", desc: "Бесконечные пределы, окрестности, топологическое определение предела" },
@@ -648,7 +552,7 @@ const LECTURES = [
     block: "base",
     title: "Блок 5. Частичные пределы, экспонента в ℝ и ℂ, топология прямой (12–27.10.26)",
     topics: "Глава III (§§ 6–8). Частичные пределы, верхний и нижний пределы последовательности, степень с действительным показателем, экспоненциальная функция exp z в ℝ и ℂ, формула Эйлера, открытые и замкнутые множества, предельные точки, лемма Бореля–Лебега.",
-    tickets: [],
+    tickets: new Array(),
     spreads: [
       { file: "061.jpg", desc: "§ 6. Частичные пределы, теорема Вейерштрасса, верхний/нижний пределы" },
       { file: "062.jpg", desc: "Доказательство критерия Коши сходимости последовательности" },
@@ -675,7 +579,7 @@ const LECTURES = [
     block: "exam",
     title: "Экзамен • Модуль 1. Предел функции, замечательные пределы, O-символика (29.10–16.11.26)",
     topics: "Глава IV (§§ 1–4). Топологическое и арифметическое определения предела функции, критерий Гейне, единственность, порядковые и арифметические свойства, критерий Коши, предел композиции, 1-й и 2-й замечательные пределы, предел монотонной функции, верхний/нижний пределы функции, O-большое, o-малое и эквивалентные функции.",
-    tickets: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    tickets: new Array(1, 2, 3, 4, 5, 6, 7, 8, 9),
     spreads: [
       { file: "079.jpg", desc: "Глава IV, § 1. Топологическое и арифметическое определения предела функции (Билет 1)" },
       { file: "080.jpg", desc: "Замкнутость lim A и теорема о предельной точке sup A (база)" },
@@ -702,7 +606,7 @@ const LECTURES = [
     block: "exam",
     title: "Экзамен • Модуль 2. Непрерывность функций, теоремы Вейерштрасса, Больцано–Коши и Кантора",
     topics: "Глава V. Определение непрерывности, критерий Гейне, точки разрыва (устранимые, 1-го и 2-го рода), непрерывность элементарных функций, арифметика и композиция, теоремы Вейерштрасса, теоремы Больцано–Коши, разрывы монотонной функции, обратная функция, равномерная непрерывность, теорема Кантора и модуль непрерывности.",
-    tickets: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+    tickets: new Array(10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20),
     spreads: makeSpreads(97, 114, "Глава V. Непрерывность и равномерная непрерывность (Билеты 10–20)")
   },
   {
@@ -710,7 +614,7 @@ const LECTURES = [
     block: "exam",
     title: "Экзамен • Модуль 3. Производная, дифференциал, теоремы Ферма, Ролля, Лагранжа, Коши, Лопиталя и Тейлора",
     topics: "Глава VI (часть 1). Производная и дифференцируемость, дифференциал, арифметика, производная сложной и обратной функций, таблица производных, высшие порядки и формула Лейбница, теоремы Ферма, Ролля, Лагранжа, Коши, правило Бернулли–Лопиталя (0/0 и ∞/∞), многочлен и формула Тейлора (Пеано, Лагранжа, Коши) и разложения элементарных функций.",
-    tickets: [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33],
+    tickets: new Array(21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33),
     spreads: makeSpreads(115, 131, "Глава VI. Дифференциальное исчисление и формула Тейлора (Билеты 21–33)")
   },
   {
@@ -718,15 +622,21 @@ const LECTURES = [
     block: "exam",
     title: "Экзамен • Модуль 4. Исследование функций: монотонность, экстремумы, выпуклость и точки перегиба",
     topics: "Глава VI (часть 2). Условия монотонности и строгой монотонности на промежутке, достаточные условия экстремума (по 1-й, 2-й и старшим производным), выпуклые функции, критерий выпуклости по 1-й производной, достаточное условие по 2-й, геометрическая характеристика, точки перегиба (необходимое и достаточное условия).",
-    tickets: [34, 35, 36, 37],
+    tickets: new Array(34, 35, 36, 37),
     spreads: makeSpreads(132, 140, "Глава VI. Исследование функций: монотонность, экстремум, выпуклость, перегиб (Билеты 34–37)")
   }
 ];
-
 let completedSet = new Set(JSON.parse(localStorage.getItem("matan_completed") || "[]"));
-let currentGallery = [];
-let currentIndex = 0;
-let currentRot = 0;
+let rotations = {};
+
+const savedExamDate = localStorage.getItem("exam_date_matan");
+if (savedExamDate) {
+  const target = new Date(savedExamDate + "T00:00:00");
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+  if (diffDays > 0) document.getElementById("daysInput").value = Math.min(45, diffDays);
+}
 
 function getLectureA4Pages(lec) {
   let a5Count = 0;
@@ -744,45 +654,45 @@ function getLectureA4Pages(lec) {
 }
 
 function initSelectors() {
-  const sel = document.getElementById("ticket-select");
+  const sel = document.getElementById("ticketSelect");
   for (let i = 1; i <= 37; i++) {
     const opt = document.createElement("option");
     opt.value = i;
     opt.textContent = TICKET_NAMES[i];
     sel.appendChild(opt);
   }
+
+  const tbody = document.getElementById("summaryTableBody");
+  LECTURES.forEach(lec => {
+    const vol = getLectureA4Pages(lec);
+    const firstImg = lec.spreads[0].file.replace(".jpg", "");
+    const lastImg = lec.spreads[lec.spreads.length - 1].file.replace(".jpg", "");
+    const fmt = vol.a5 > 0 && vol.a4 > 0 ? "А5 + А4" : (vol.a5 > 0 ? "А5" : "А4");
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><strong>${lec.title.split("(")[0].trim()}</strong></td>
+      <td>${firstImg}–${lastImg}</td>
+      <td>${fmt}</td>
+      <td>${vol.a5 + vol.a4} стр.</td>
+      <td><strong>${vol.eqA4.toFixed(1)} стр. А4</strong></td>
+      <td>${lec.topics.split(".")[0]}.</td>
+      <td>${lec.tickets.length ? lec.tickets.join(", ") : "База"}</td>
+    `;
+    tbody.appendChild(tr);
+  });
 }
 
 function renderAll() {
-  const query = document.getElementById("search-input").value.trim().toLowerCase();
-  const ticketFilter = document.getElementById("ticket-select").value;
-  const blockFilter = document.getElementById("block-select").value;
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  const ticketFilter = document.getElementById("ticketSelect").value;
+  const blockFilter = document.getElementById("blockSelect").value;
 
-  const container = document.getElementById("lectures-container");
-  const sidebar = document.getElementById("sidebar-list");
+  const container = document.getElementById("lecturesContainer");
   container.innerHTML = "";
-  sidebar.innerHTML = "";
-
-  let lastBlock = "";
 
   LECTURES.forEach(lec => {
     const vol = getLectureA4Pages(lec);
     const isDone = completedSet.has(lec.id);
-
-    if (lec.block !== lastBlock) {
-      const sec = document.createElement("div");
-      sec.className = "nav-section";
-      sec.textContent = lec.block === "exam" ? "Экзаменационные модули (1–37)" : "База семестра (Главы 0–III)";
-      sidebar.appendChild(sec);
-      lastBlock = lec.block;
-    }
-
-    const nav = document.createElement("a");
-    nav.href = `#lec-${lec.id}`;
-    nav.className = `nav-item ${isDone ? "done" : ""}`;
-    const shortName = lec.title.split("(")[0].replace("Экзамен • ", "").trim();
-    nav.innerHTML = `<span>${isDone ? "✓ " : ""}${shortName}</span><span class="nav-meta">${vol.eqA4.toFixed(0)} с. А4</span>`;
-    sidebar.appendChild(nav);
 
     if (ticketFilter && !lec.tickets.includes(Number(ticketFilter))) return;
     if (blockFilter && lec.block !== blockFilter) return;
@@ -805,24 +715,22 @@ function renderAll() {
     else if (vol.a5 > 0) volText = `${vol.a5} стр. А5 (= ${vol.eqA4.toFixed(1)} стр. А4)`;
     else volText = `${vol.a4} стр. А4`;
 
-    let ticketsHtml = "";
-    if (lec.tickets.length > 0) {
-      ticketsHtml = lec.tickets.map(t => `<span class="ticket-tag">Билет ${t}</span>`).join("");
-    } else {
-      ticketsHtml = `<span class="ticket-tag ticket-base">Базовый материал (предел последовательности / топология ℝ)</span>`;
-    }
+    const ticketsHtml = lec.tickets.length > 0
+      ? lec.tickets.map(t => `<span class="ticket-tag">Билет ${t}</span>`).join("")
+      : `<span class="ticket-tag ticket-base">Базовый материал (предел последовательности / топология ℝ)</span>`;
 
     const spreadsHtml = lec.spreads.map(sp => {
       const num = parseInt(sp.file, 10);
-      const spFmt = num <= 51 ? "А5 (2 стр.)" : "А4 (2 стр.)";
+      const spFmt = num <= 51 ? "А5 (2 стр. А5 = 1 стр. А4)" : "А4 (2 стр. А4)";
+      const rot = rotations[sp.file] || 0;
       return `
         <div class="spread-item">
           <div class="spread-top">
-            <span>Кадр ${sp.file}</span>
-            <span style="color:var(--muted)">${spFmt}</span>
+            <span><strong>images/${sp.file}</strong> • ${spFmt}</span>
+            <button class="btn" style="padding:2px 8px;font-size:11px;" onclick="rotateImg('${sp.file}')">↻ 90°</button>
           </div>
-          <div class="spread-img-wrap" onclick="openLb('${sp.file}', '${lec.title.replace(/'/g, "\'")}: ${sp.desc.replace(/'/g, "\'")}')">
-            <img src="images/${sp.file}" alt="${sp.file}" loading="lazy">
+          <div class="spread-img-wrap" onclick="openLightbox('${sp.file}')">
+            <img id="img-${sp.file}" src="images/${sp.file}" alt="${sp.desc}" loading="lazy" style="transform:rotate(${rot}deg)">
           </div>
           <div class="spread-caption">${sp.desc}</div>
         </div>
@@ -831,25 +739,23 @@ function renderAll() {
 
     card.innerHTML = `
       <div class="lecture-header" onclick="toggleCard(${lec.id})">
-        <div>
+        <div style="flex:1;">
           <div class="lecture-title-row">
-            <span class="lecture-num">${lec.title}</span>
+            <span class="lecture-title">${lec.title}</span>
             ${fmtBadge}
             <span class="badge badge-vol">${volText}</span>
           </div>
+          <div class="tickets-row">${ticketsHtml}</div>
           <div class="lecture-topics">${lec.topics}</div>
-          <div class="tickets-wrap">${ticketsHtml}</div>
         </div>
         <div class="lecture-actions" onclick="event.stopPropagation()">
-          <label class="check-label">
+          <label class="done-label">
             <input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleDone(${lec.id}, this.checked)">
             Пройдено
           </label>
         </div>
       </div>
-      <div class="lecture-body">
-        <div class="spreads-grid">${spreadsHtml}</div>
-      </div>
+      <div class="lecture-body">${spreadsHtml}</div>
     `;
     container.appendChild(card);
   });
@@ -872,12 +778,12 @@ function toggleAll(collapse) {
 function toggleDone(id, checked) {
   if (checked) completedSet.add(id);
   else completedSet.delete(id);
-  localStorage.setItem("matan_completed", JSON.stringify([...completedSet]));
+  localStorage.setItem("matan_completed", JSON.stringify(Array.from(completedSet)));
   renderAll();
 }
 
 function updateStats() {
-  const scope = document.getElementById("scope-select").value;
+  const scope = document.getElementById("scopeSelect").value;
   const targetLectures = scope === "exam" ? LECTURES.filter(l => l.block === "exam") : LECTURES;
 
   let donePages = 0;
@@ -889,111 +795,89 @@ function updateStats() {
   });
 
   const pct = totalPages > 0 ? Math.round((donePages / totalPages) * 100) : 0;
-  document.getElementById("progress-text").textContent =
-    `Пройдено: ${donePages.toFixed(1)} / ${totalPages.toFixed(1)} стр. А4`;
-  document.getElementById("progress-pct").textContent = `${pct}%`;
-  document.getElementById("progress-fill").style.width = `${pct}%`;
+  document.getElementById("progressText").textContent = `${donePages.toFixed(1)} / ${totalPages.toFixed(1)} стр. А4 (${pct}%)`;
+  document.getElementById("progressBar").style.width = `${pct}%`;
 
-  const days = Math.max(1, parseInt(document.getElementById("days-input").value, 10) || 6);
-  const remPages = Math.max(0, totalPages - donePages);
-  const perDay = remPages / days;
-  document.getElementById("daily-norm").textContent =
-    remPages > 0 ? `Норма: ≈ ${perDay.toFixed(1)} стр. А4 в день` : "Все выбранные модули пройдены!";
+  const days = Math.max(1, Math.min(45, parseInt(document.getElementById("daysInput").value, 10) || 6));
+  const norm = (totalPages / days).toFixed(1);
+  document.getElementById("dailyNorm").textContent = `≈ ${norm} стр. А4 / день`;
 
-  const planList = document.getElementById("plan-list");
-  planList.innerHTML = "";
-  const remLectures = targetLectures.filter(l => !completedSet.has(l.id));
-  if (remLectures.length === 0) {
-    planList.innerHTML = `<div style="color:var(--success);font-weight:600;">Отлично! Все модули в выбранном режиме пройдены.</div>`;
-    return;
-  }
+  const grid = document.getElementById("dayPlanGrid");
+  grid.innerHTML = "";
 
-  let dayIdx = 1;
+  let buckets = Array.from({ length: days }, () => ({ lecs: [], ids: [], pages: 0 }));
+  let curDay = 0;
   let acc = 0;
-  let bucket = [];
-  remLectures.forEach((lec, idx) => {
+
+  targetLectures.forEach(lec => {
     const p = getLectureA4Pages(lec).eqA4;
-    const shortName = lec.title.split("(")[0].replace("Экзамен • ", "").trim();
-    bucket.push(`${shortName} (${p.toFixed(0)} с.)`);
-    acc += p;
-    if (acc >= perDay * 0.85 && dayIdx < days && idx < remLectures.length - 1) {
-      const div = document.createElement("div");
-      div.className = "plan-day";
-      div.innerHTML = `<strong>День ${dayIdx}:</strong> ${bucket.join(", ")} — <em>${acc.toFixed(0)} стр. А4</em>`;
-      planList.appendChild(div);
-      dayIdx++;
-      acc = 0;
-      bucket = [];
+    if (curDay < days - 1 && acc + p / 2 > (totalPages / days) * (curDay + 1)) {
+      curDay++;
     }
+    const shortName = lec.title.split("(")[0].replace("Экзамен • ", "").trim();
+    buckets[curDay].lecs.push(`${shortName} (${p.toFixed(0)} с.)`);
+    buckets[curDay].ids.push(lec.id);
+    buckets[curDay].pages += p;
+    acc += p;
   });
-  if (bucket.length > 0) {
+
+  buckets.forEach((b, idx) => {
+    const allDone = b.ids.length > 0 && b.ids.every(id => completedSet.has(id));
     const div = document.createElement("div");
-    div.className = "plan-day";
-    div.innerHTML = `<strong>День ${dayIdx}:</strong> ${bucket.join(", ")} — <em>${acc.toFixed(0)} стр. А4</em>`;
-    planList.appendChild(div);
-  }
-}
-
-function buildGallery() {
-  currentGallery = [];
-  LECTURES.forEach(lec => {
-    lec.spreads.forEach(sp => {
-      currentGallery.push({ file: sp.file, title: `${lec.title} • ${sp.desc}` });
-    });
+    div.className = `day-card ${allDone ? "done-day" : ""}`;
+    div.innerHTML = `
+      <strong>День ${idx + 1} — ${b.pages.toFixed(0)} стр. А4</strong>
+      <div>${b.lecs.length ? b.lecs.join(", ") : "Повторение сложных билетов"}</div>
+    `;
+    grid.appendChild(div);
   });
 }
 
-function openLb(file, title) {
-  if (currentGallery.length === 0) buildGallery();
-  currentIndex = currentGallery.findIndex(x => x.file === file);
-  if (currentIndex < 0) currentIndex = 0;
-  currentRot = 0;
-  showLbItem();
-  document.getElementById("lightbox").classList.add("active");
+function rotateImg(file) {
+  rotations[file] = ((rotations[file] || 0) + 90) % 360;
+  const img = document.getElementById(`img-${file}`);
+  if (img) img.style.transform = `rotate(${rotations[file]}deg)`;
 }
 
-function showLbItem() {
-  const item = currentGallery[currentIndex];
-  const img = document.getElementById("lb-img");
+const allFiles = LECTURES.flatMap(l => l.spreads.map(s => ({
+  file: s.file,
+  title: `${l.title.split("(")[0].trim()} — ${s.desc}`
+})));
+let lbIdx = 0;
+
+function openLightbox(file) {
+  lbIdx = allFiles.findIndex(x => x.file === file);
+  if (lbIdx < 0) lbIdx = 0;
+  showLb();
+  document.getElementById("lightbox").classList.add("open");
+}
+
+function showLb() {
+  const item = allFiles[lbIdx];
+  const rot = rotations[item.file] || 0;
+  document.getElementById("lbTitle").textContent = `[${lbIdx + 1}/140] ${item.title}`;
+  const img = document.getElementById("lbImg");
   img.src = `images/${item.file}`;
-  img.style.transform = `rotate(${currentRot}deg)`;
-  document.getElementById("lb-title").textContent = `Кадр ${item.file} (${currentIndex + 1} из ${currentGallery.length})`;
-  document.getElementById("lb-desc").textContent = item.title;
+  img.style.transform = `rotate(${rot}deg)`;
 }
 
-function prevImg() {
-  currentIndex = (currentIndex - 1 + currentGallery.length) % currentGallery.length;
-  currentRot = 0;
-  showLbItem();
-}
-
-function nextImg() {
-  currentIndex = (currentIndex + 1) % currentGallery.length;
-  currentRot = 0;
-  showLbItem();
-}
-
-function rotateLb() {
-  currentRot = (currentRot + 90) % 360;
-  document.getElementById("lb-img").style.transform = `rotate(${currentRot}deg)`;
-}
-
-function closeLb() {
-  document.getElementById("lightbox").classList.remove("active");
-}
+function lbPrev() { lbIdx = (lbIdx - 1 + allFiles.length) % allFiles.length; showLb(); }
+function lbNext() { lbIdx = (lbIdx + 1) % allFiles.length; showLb(); }
+function lbRotate() { rotateImg(allFiles[lbIdx].file); showLb(); }
+function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
 
 document.addEventListener("keydown", e => {
-  if (!document.getElementById("lightbox").classList.contains("active")) return;
-  if (e.key === "Escape") closeLb();
-  if (e.key === "ArrowLeft") prevImg();
-  if (e.key === "ArrowRight") nextImg();
+  if (!document.getElementById("lightbox").classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft") lbPrev();
+  if (e.key === "ArrowRight") lbNext();
 });
 
-document.getElementById("search-input").addEventListener("input", renderAll);
-document.getElementById("ticket-select").addEventListener("change", renderAll);
-document.getElementById("block-select").addEventListener("change", renderAll);
-document.getElementById("scope-select").addEventListener("change", updateStats);
-document.getElementById("days-input").addEventListener("input", updateStats);
+document.getElementById("searchInput").addEventListener("input", renderAll);
+document.getElementById("ticketSelect").addEventListener("change", renderAll);
+document.getElementById("blockSelect").addEventListener("change", renderAll);
+document.getElementById("scopeSelect").addEventListener("change", updateStats);
+document.getElementById("daysInput").addEventListener("input", updateStats);
 
 initSelectors();
 renderAll();
